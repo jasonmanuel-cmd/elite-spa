@@ -79,3 +79,12 @@ test("the homepage makes no unsupported price or savings claims", () => {
   const html = read("index.html");
   assert.doesNotMatch(html, /\$1,795|\$695|no one can beat.*price|free wax/i);
 });
+
+test("service-area labels use compact display values instead of numeric counter typography", () => {
+  const dom = new JSDOM(read("index.html"));
+  const values = [...dom.window.document.querySelectorAll("#service-area .stats .stat__value")]
+    .map((node) => node.textContent.trim());
+
+  assert.deepEqual(values, ["San Antonio", "Mobile"]);
+  dom.window.close();
+});
