@@ -80,11 +80,13 @@ test("the homepage makes no unsupported price or savings claims", () => {
   assert.doesNotMatch(html, /\$1,795|\$695|no one can beat.*price|free wax/i);
 });
 
-test("service-area labels use compact display values instead of numeric counter typography", () => {
+test("service-area stats place San Antonio in a full-width location card above three metrics", () => {
   const dom = new JSDOM(read("index.html"));
-  const values = [...dom.window.document.querySelectorAll("#service-area .stats .stat__value")]
-    .map((node) => node.textContent.trim());
+  const location = dom.window.document.querySelector("#service-area .stats .stat--location");
+  const metrics = [...dom.window.document.querySelectorAll("#service-area .stats .stat--metric")]
+    .map((node) => node.querySelector(".stat__num, .stat__value").textContent.trim());
 
-  assert.deepEqual(values, ["San Antonio", "Mobile"]);
+  assert.equal(location?.querySelector(".stat__value")?.textContent.trim(), "San Antonio");
+  assert.deepEqual(metrics, ["3", "Mobile", "8"]);
   dom.window.close();
 });
