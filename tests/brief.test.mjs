@@ -1,0 +1,76 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { JSDOM } from "jsdom";
+import { modal } from "../build/partials.mjs";
+
+const root = new URL("..", import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), "utf8");
+const pages = [
+  "index.html",
+  "about.html",
+  "contact.html",
+  "faq.html",
+  "gallery.html",
+  "privacy-policy.html",
+  "sms-terms.html",
+  "locations/boerne-tx.html",
+  "locations/san-antonio-tx.html",
+  "services/paint-protection-film.html",
+  "services/ceramic-coatings.html",
+  "services/window-tint.html",
+  "services/vinyl-wraps.html",
+  "services/mobile-detailing.html",
+  "services/paint-correction.html",
+  "services/vehicle-restoration.html",
+  "services/overspray-removal.html"
+];
+
+test("the shared quote form keeps service consent optional and sends separate marketing consent", () => {
+  const dom = new JSDOM(modal());
+  const document = dom.window.document;
+  const serviceConsent = document.querySelector("#sms-consent");
+  const marketingConsent = document.querySelector("#sms-marketing-consent");
+
+  assert.ok(serviceConsent);
+  assert.equal(serviceConsent.hasAttribute("data-consent-required"), false);
+  assert.ok(marketingConsent);
+  assert.equal(marketingConsent.name, "sms_marketing_consent");
+  assert.equal(marketingConsent.value, "yes");
+  assert.equal(marketingConsent.checked, false);
+  assert.match(marketingConsent.closest(".consent").textContent, /Not required to get a quote or service/);
+  dom.window.close();
+});
+
+test("generated pages use the San Antonio shop address and never ship the retired Boerne address", () => {
+  for (const path of pages) {
+    const html = read(path);
+    assert.match(html, /4949 N Loop 1604 W, Suite 502/);
+    assert.doesNotMatch(html, /108 Scheele Rd|78015|29\.7958|-98\.7302|25% cancellation/i, path);
+    assert.match(html, /San Antonio, TX/);
+  }
+});
+
+test("the primary business schema uses supplied San Antonio coordinates without a price range", () => {
+  const dom = new JSDOM(read("index.html"));
+  const nodes = [...dom.window.document.querySelectorAll('script[type="application/ld+json"]')]
+    .map((node) => JSON.parse(node.textContent));
+  const business = nodes.find((node) => node["@id"] === "https://www.eliteautospatx.com/#business");
+
+  assert.ok(business);
+  assert.equal(business.address.streetAddress, "4949 N Loop 1604 W, Suite 502");
+  assert.equal(business.address.addressLocality, "San Antonio");
+  assert.equal(business.address.postalCode, "78249");
+  assert.deepEqual(business.geo, { "@type": "GeoCoordinates", latitude: 29.593958, longitude: -98.583399 });
+  assert.equal("priceRange" in business, false);
+  dom.window.close();
+});
+
+test("preview-only search exclusion does not noindex the canonical production domain", () => {
+  const config = JSON.parse(read("vercel.json"));
+  const headers = config.headers || [];
+  assert.ok(headers.some((rule) =>
+    rule.headers?.some((header) => header.key === "X-Robots-Tag" && header.value === "noindex, nofollow") &&
+    rule.has?.some((matcher) => matcher.type === "host" && matcher.value === "elite-spa-ten.vercel.app")
+  ));
+});

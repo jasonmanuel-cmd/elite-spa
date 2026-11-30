@@ -126,3 +126,58 @@ test('API transport exceptions clean the deadline and do not expose provider det
     assert.equal(p.time.tasks.size, 0);
   }
 });
+
+test('API emails first, then forwards one normalized contact payload only when enabled', async () => {
+  const calls = [];
+  const p = api(async (url, options) => {
+    calls.push({ url, options });
+    return url === 'https://api.resend.com/emails'
+      ? { ok: true, json: async () => ({ id: 'synthetic-email-id' }) }
+      : { ok: true };
+  }, {
+    RESEND_API_KEY: 'synthetic-not-a-key',
+    LEAD_TO_EMAIL: 'shop@example.invalid',
+    LEAD_FROM_EMAIL: 'sender@example.invalid',
+    GHL_FORWARD_ENABLED: 'true',
+    GHL_QUOTE_WEBHOOK_URL: 'https://example.invalid/ghl'
+  });
+  p.req.body = {
+    service: 'Window Tint',
+    name: 'Jane Doe',
+    phone: '(202) 555-0100',
+    email: 'JANE@EXAMPLE.INVALID ',
+    sms_consent: 'yes',
+    sms_marketing_consent: 'yes',
+    _page: '/services/window-tint.html',
+    _submission_id: '7e7c1ba8-5a6c-4d3e-93a4-2d9397b854aa'
+  };
+
+  await p.run();
+  assert.equal(p.res.code, 200);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].url, 'https://api.resend.com/emails');
+  assert.equal(calls[1].url, 'https://example.invalid/ghl');
+  const payload = JSON.parse(calls[1].options.body);
+  assert.deepEqual(payload, {
+    submission_id: '7e7c1ba8-5a6c-4d3e-93a4-2d9397b854aa',
+    submitted_at: payload.submitted_at,
+    source: 'Website quote form',
+    page_url: 'https://www.eliteautospatx.com/services/window-tint.html',
+    service: 'Window Tint',
+    first_name: 'Jane',
+    last_name: 'Doe',
+    phone: '+12025550100',
+    email: 'jane@example.invalid',
+    vehicle_year: '',
+    vehicle_make: '',
+    vehicle_model: '',
+    vehicle_type: '',
+    project_details: '',
+    preferred_contact_method: '',
+    preferred_timeframe: '',
+    sms_consent: true,
+    sms_marketing_consent: true,
+    consent_text_version: '2026-11-29'
+  });
+  assert.match(payload.submitted_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}-0[56]:00$/);
+});
