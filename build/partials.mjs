@@ -19,12 +19,12 @@ export const SITE = {
   phone: "(830) 431-2088",
   phoneHref: "+18304312088",
   email: "contact@eliteautospasa.com",
-  street: "108 Scheele Rd, Unit 3",
-  city: "Boerne",
+  street: "4949 N Loop 1604 W, Suite 502",
+  city: "San Antonio",
   region: "TX",
-  postal: "78015",
-  lat: 29.7958,
-  lng: -98.7302,
+  postal: "78249",
+  lat: 29.593958,
+  lng: -98.583399,
   instagram: "https://www.instagram.com/eliteautospasa/",
   facebook: "https://www.facebook.com/eliteautospasa/",
   ogImage: "https://www.eliteautospatx.com/assets/images/og-default.png"
@@ -135,7 +135,7 @@ ${brandSprite}  <a class="skip-link" href="#main">Skip to content</a>
     <div class="container">
       <a class="brand brand--logo" href="/" aria-label="Elite Auto Spa home">
         ${logoWide("brand__logo")}
-        <span class="brand__word" aria-hidden="true">Elite Auto Spa<small>Boerne &middot; San Antonio</small></span>
+        <span class="brand__word" aria-hidden="true">Elite Auto Spa<small>San Antonio &middot; Boerne</small></span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary">
@@ -150,7 +150,7 @@ ${brandSprite}  <a class="skip-link" href="#main">Skip to content</a>
       </nav>
 
       <div class="header-actions">
-        <span class="live-chip" data-live-status aria-live="off"><i aria-hidden="true"></i><span data-live-text>Boerne, TX</span></span>
+        <span class="live-chip" data-live-status aria-live="off"><i aria-hidden="true"></i><span data-live-text>San Antonio, TX</span></span>
         <a class="btn btn--ghost" href="tel:+18304312088">
           <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span class="sr-only">Call </span>(830) 431-2088
@@ -221,7 +221,7 @@ export const footer = `  <footer class="site-footer">
             <li><a href="/services/mobile-detailing.html">Mobile Detailing</a></li>
             <li><a href="/services/paint-correction.html">Paint Correction</a></li>
             <li><a href="/services/vehicle-restoration.html">Vehicle Restoration</a></li>
-            <li><a href="/services/overspray-removal.html">Overspray Removal</a></li>
+            <li><a href="/services/overspray-removal.html">Overspray &amp; Undercarriage</a></li>
           </ul>
         </div>
 
@@ -241,15 +241,15 @@ export const footer = `  <footer class="site-footer">
           <h3>Visit &amp; Contact</h3>
           <address>
             <strong class="legal-name">Elite Auto Spa</strong><br />
-            108 Scheele Rd, Unit 3<br />
-            Boerne, TX 78015<br />
+            ${SITE.street}<br />
+            ${SITE.city}, ${SITE.region} ${SITE.postal}<br />
             <a href="tel:+18304312088">(830) 431-2088</a><br />
             <a href="mailto:contact@eliteautospasa.com">contact@eliteautospasa.com</a>
           </address>
           <h3 style="margin-top:1.25rem">Hours</h3>
           <ul>
             <li>Mon&ndash;Fri: 9:00 AM &ndash; 5:00 PM</li>
-            <li>Saturday: By appointment only</li>
+            <li>Saturday: Drop-off by arrangement</li>
             <li>Sunday: Closed</li>
           </ul>
         </div>
@@ -399,13 +399,20 @@ export function modal() {
               Almost done. Review the message consent below, then submit your request.
             </p>
             <div class="consent">
-              <input type="checkbox" id="sms-consent" name="sms_consent" value="yes" data-consent-required />
+              <input type="checkbox" id="sms-consent" name="sms_consent" value="yes" />
               <label for="sms-consent">
                 I agree to receive appointment updates and service-related text
                 messages from Elite Auto Spa at the number provided. Consent is
                 not a condition of purchase. Message and data rates may apply.
                 Reply STOP to opt out. See our
                 <a href="/sms-terms.html">SMS Terms</a>.
+              </label>
+            </div>
+            <div class="consent">
+              <input type="checkbox" id="sms-marketing-consent" name="sms_marketing_consent" value="yes" />
+              <label for="sms-marketing-consent">
+                Optional: I&rsquo;d also like occasional offers and promotions by text from Elite Auto Spa.
+                Not required to get a quote or service. Msg &amp; data rates may apply. Reply STOP to opt out.
               </label>
             </div>
             <div class="form-status" data-form-status hidden></div>
@@ -436,7 +443,6 @@ export const businessNode = {
   telephone: "+1-830-431-2088",
   email: SITE.email,
   image: SITE.ogImage,
-  priceRange: "$$$",
   address: {
     "@type": "PostalAddress",
     streetAddress: SITE.street,
@@ -447,9 +453,41 @@ export const businessNode = {
   },
   geo: { "@type": "GeoCoordinates", latitude: SITE.lat, longitude: SITE.lng },
   areaServed: [
+    { "@type": "City", name: "San Antonio" },
     { "@type": "City", name: "Boerne" },
-    { "@type": "City", name: "San Antonio" }
-  ]
+    { "@type": "AdministrativeArea", name: "Texas Hill Country" }
+  ],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "17:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Saturday",
+      description: "Drop-off by arrangement"
+    }
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Vehicle Restyling Services",
+    itemListElement: [
+      "Paint Protection Film",
+      "Ceramic Coatings",
+      "Window Tinting",
+      "Vinyl Wraps",
+      "Mobile Detailing",
+      "Paint Correction",
+      "Vehicle Restoration",
+      "Overspray Removal",
+      "Undercarriage Cleaning"
+    ].map((name) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name }
+    }))
+  }
 };
 
 export function breadcrumbLd(trail) {

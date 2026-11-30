@@ -181,3 +181,34 @@ test('API emails first, then forwards one normalized contact payload only when e
   });
   assert.match(payload.submitted_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}-0[56]:00$/);
 });
+
+test('GHL forwarding is disabled by default and cannot turn a delivered email into a customer error', async () => {
+  const disabledCalls = [];
+  const disabled = api(async (url) => {
+    disabledCalls.push(url);
+    return { ok: true, json: async () => ({ id: 'synthetic-email-id' }) };
+  }, {
+    RESEND_API_KEY: 'synthetic-not-a-key',
+    LEAD_TO_EMAIL: 'shop@example.invalid',
+    GHL_QUOTE_WEBHOOK_URL: 'https://example.invalid/ghl'
+  });
+  await disabled.run();
+  assert.equal(disabled.res.code, 200);
+  assert.deepEqual(disabledCalls, ['https://api.resend.com/emails']);
+
+  const failedForwardCalls = [];
+  const failedForward = api(async (url) => {
+    failedForwardCalls.push(url);
+    return url === 'https://api.resend.com/emails'
+      ? { ok: true, json: async () => ({ id: 'synthetic-email-id' }) }
+      : { ok: false, status: 502 };
+  }, {
+    RESEND_API_KEY: 'synthetic-not-a-key',
+    LEAD_TO_EMAIL: 'shop@example.invalid',
+    GHL_FORWARD_ENABLED: 'true',
+    GHL_QUOTE_WEBHOOK_URL: 'https://example.invalid/ghl'
+  });
+  await failedForward.run();
+  assert.equal(failedForward.res.code, 200);
+  assert.deepEqual(failedForwardCalls, ['https://api.resend.com/emails', 'https://example.invalid/ghl']);
+});

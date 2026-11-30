@@ -72,8 +72,9 @@ function servicePage(s) {
       serviceType: s.short,
       provider: businessNode,
       areaServed: [
+        { "@type": "City", name: "San Antonio" },
         { "@type": "City", name: "Boerne" },
-        { "@type": "City", name: "San Antonio" }
+        { "@type": "AdministrativeArea", name: "Texas Hill Country" }
       ],
       description: s.metaDesc
     },
@@ -108,6 +109,10 @@ ${breadcrumb(trail)}
         </div>
       </div>
     </section>
+${s.short === "Mobile Detailing" ? "" : `    <section class="service-location-note" aria-label="Shop service location">
+      <div class="container"><p>Shop service: drop off at 4949 N Loop 1604 W, Suite 502, San Antonio. Mon–Fri 9–5, Saturday drop-off by arrangement.</p></div>
+    </section>
+`}
 ${s.short === "Window Tint" ? studioIfEnabled({ ctaHref: "/contact.html", ctaLabel: "Discuss your tint options" }) + "\n" : ""}
     <section class="section" aria-labelledby="svc-benefits">
       <div class="container">
@@ -178,16 +183,16 @@ export const SERVICES = [
     path: "/services/paint-protection-film.html",
     short: "Paint Protection Film",
     eyebrow: "Paint Protection Film (PPF)",
-    h1: "Paint Protection Film in Boerne & San Antonio",
+    h1: "Paint Protection Film in San Antonio & Boerne",
     metaTitle:
-      "Paint Protection Film (PPF) in Boerne & San Antonio, TX | Elite Auto Spa",
+      "Paint Protection Film (PPF) in San Antonio & Boerne, TX | Elite Auto Spa",
     metaDesc:
-      "Clear paint protection film (PPF) to help guard your vehicle against rock chips and road debris in Boerne and Greater San Antonio. Request a quote from Elite Auto Spa.",
+      "NOVASHIELD paint protection film for San Antonio, Boerne and the Texas Hill Country. Request a quote from Elite Auto Spa.",
     image: "/assets/images/projects/ppf-detail.webp",
     imageAlt:
       "Technician applying clear paint protection film to a glossy black hood",
     intro:
-      "A clear, durable urethane film applied over your paint to help absorb impact from rock chips, road debris, and minor abrasions — popular for Texas highway driving.",
+      "We install clear NOVASHIELD self-healing paint protection film to absorb rock chips, road debris, and minor abrasions. Clear film carries a 12-year warranty and color-change PPF a 10-year warranty; every install is reported to Carfax. Installed at our San Antonio shop.",
     benefitsHeading: "What paint protection film helps with",
     benefits: [
       { t: "Impact resistance", d: "Helps guard high-strike zones like the hood, bumper, and mirrors from rock chips and debris." },
@@ -203,8 +208,8 @@ export const SERVICES = [
     ],
     faqs: [
       { q: "Is PPF worth it in Texas?", a: "Many owners who drive Texas highways choose PPF on high-impact areas to help guard against rock chips and debris. Whether it's worth it depends on your vehicle, mileage, and priorities — we're happy to discuss coverage options." },
-      { q: "What areas can be covered?", a: "Common options range from partial front-end coverage (hood, bumper, mirrors) to full-vehicle coverage. We'll help you choose a plan that fits your goals and budget." },
-      { q: "How long does PPF last?", a: "Durability varies by product, use, and maintenance. We'll confirm the expected lifespan and warranty of the specific film we recommend." },
+      { q: "What areas can be covered?", a: "Our Full Front package covers the full hood, front bumper, front fenders, mirrors and headlights. We also do partial front, high-wear areas (door cups, door edges) and full-vehicle coverage in gloss or matte, plus color-change PPF. Request a quote for your vehicle." },
+      { q: "How long does PPF last?", a: "Clear NOVASHIELD PPF carries a 12-year warranty; color-change PPF carries a 10-year warranty. Every install is reported to Carfax, and we check your film at a follow-up visit about a week after install." },
       { q: "Can PPF and ceramic coating be combined?", a: "Yes. Many owners apply PPF to impact zones and a ceramic coating over the rest for easier cleaning and added gloss." }
     ],
     related: [
@@ -218,15 +223,15 @@ export const SERVICES = [
     path: "/services/ceramic-coatings.html",
     short: "Ceramic Coatings",
     eyebrow: "Ceramic Coatings",
-    h1: "Ceramic Coatings in Boerne & San Antonio",
+    h1: "Ceramic Coatings in San Antonio & Boerne",
     metaTitle:
-      "Ceramic Coatings in Boerne & San Antonio, TX | Elite Auto Spa",
+      "Ceramic Coatings in San Antonio & Boerne, TX | Elite Auto Spa",
     metaDesc:
-      "Professional ceramic coatings that add gloss and make cleaning easier for vehicles in Boerne and Greater San Antonio. Request a quote from Elite Auto Spa.",
+      "APEX graphene ceramic coating for San Antonio, Boerne and the Texas Hill Country. Request a quote from Elite Auto Spa.",
     image: "/assets/images/projects/ceramic-coating.webp",
     imageAlt: "Water beading on a freshly ceramic-coated metallic car surface",
     intro:
-      "A liquid polymer that cures to a hard, hydrophobic layer — adding depth and gloss while helping water and grime release more easily during washing.",
+      "APEX graphene ceramic coating cures to a hard 10H, hydrophobic layer that adds depth and gloss and makes washing easier. It is backed by an 8-year warranty and reported to Carfax. Applied at our San Antonio shop.",
     benefitsHeading: "What a ceramic coating offers",
     benefits: [
       { t: "Hydrophobic surface", d: "Water tends to bead and sheet, which can make routine washing easier." },
@@ -241,7 +246,7 @@ export const SERVICES = [
       { t: "Cure & care", d: "We share the cure timeline and a maintenance routine to support longevity." }
     ],
     faqs: [
-      { q: "How long do ceramic coatings last?", a: "Longevity depends on the product, layers, use, and maintenance. Manufacturers publish durability ranges; we'll confirm the expected lifespan of the coating we apply." },
+      { q: "How long do ceramic coatings last?", a: "Our APEX graphene coating is backed by an 8-year warranty. We'll show you the simple care routine that keeps it performing." },
       { q: "Does a coating stop rock chips?", a: "No. Ceramic coatings add gloss and make cleaning easier but are not designed to stop rock chips. For impact protection, consider paint protection film." },
       { q: "Do I still need to wash my car?", a: "Yes. A coating makes washing easier but regular maintenance is still important. We'll provide simple care guidance." },
       { q: "Should paint be corrected first?", a: "Often, yes. Correcting swirls before coating helps lock in a clean, glossy finish rather than sealing in imperfections." }
@@ -257,19 +262,19 @@ export const SERVICES = [
     path: "/services/window-tint.html",
     short: "Window Tint",
     eyebrow: "Window Tinting",
-    h1: "Window Tint in Boerne & San Antonio",
-    metaTitle: "Window Tinting in Boerne & San Antonio, TX | Elite Auto Spa",
+    h1: "Window Tint in San Antonio & Boerne",
+    metaTitle: "Window Tinting in San Antonio & Boerne, TX | Elite Auto Spa",
     metaDesc:
-      "Window tinting for heat and glare reduction with a clean, refined look in Boerne and Greater San Antonio. Confirm current Texas tint laws with official sources.",
+      "NOVASHIELD nano-ceramic window tint for San Antonio, Boerne and the Texas Hill Country. Request a quote from Elite Auto Spa.",
     image: "/assets/images/projects/window-tint.webp",
     imageAlt: "Sleek dark luxury sedan with freshly tinted windows in a showroom",
     intro:
-      "Reduce heat and glare while giving your vehicle a clean, refined appearance. We'll walk you through film options and help you choose a compliant shade.",
+      "NOVASHIELD nano-ceramic window film with 99.7% UV rejection and 98.7% IR rejection, backed by a lifetime warranty. We'll help you choose a legal shade. Whole-car packages include the windshield.",
     benefitsHeading: "Why owners choose window tint",
     benefits: [
-      { t: "Heat rejection", d: "Quality films can help reduce interior heat during hot Texas days." },
+      { t: "98.7% IR rejection", d: "NOVASHIELD blocks 98.7% of infrared light for a cooler cabin on hot Texas days." },
       { t: "Glare reduction", d: "Helps cut harsh glare for a more comfortable drive." },
-      { t: "UV protection", d: "Many films help block a significant portion of UV rays." },
+      { t: "99.7% UV rejection", d: "Protects you and your interior from sun damage." },
       { t: "Refined look", d: "A clean, consistent shade that complements the vehicle." }
     ],
     process: [
@@ -280,9 +285,9 @@ export const SERVICES = [
     ],
     faqs: [
       { q: "How dark can tint be in Texas?", a: "Texas regulates tint by visible light transmission (VLT) and window position, and rules can change. Please confirm current Texas tint regulations with official state sources before choosing a shade — we're glad to explain compliant options." },
-      { q: "Will tint help with heat?", a: "Quality films are designed to help reduce heat and glare. Actual performance varies by film, glass, and conditions." },
+      { q: "Will tint help with heat?", a: "Yes. NOVASHIELD nano-ceramic film rejects 98.7% of infrared light and 99.7% of UV, and cuts glare." },
       { q: "How long before I can roll windows down?", a: "There's a short cure period after installation. We'll tell you exactly how long to wait for your film." },
-      { q: "Do you offer different film grades?", a: "Yes. We can walk you through options that balance appearance, heat rejection, and budget." }
+      { q: "Do you offer different film grades?", a: "We install NOVASHIELD nano-ceramic film in shades from 5% to 70%, with a lifetime warranty. We'll help you pick the look and a legal shade." }
     ],
     related: [
       { label: "Ceramic Coatings", href: "/services/ceramic-coatings.html" },
@@ -295,10 +300,10 @@ export const SERVICES = [
     path: "/services/vinyl-wraps.html",
     short: "Vinyl Wraps",
     eyebrow: "Vinyl Wraps",
-    h1: "Vinyl Wraps in Boerne & San Antonio",
-    metaTitle: "Vinyl Wraps in Boerne & San Antonio, TX | Elite Auto Spa",
+    h1: "Vinyl Wraps in San Antonio & Boerne",
+    metaTitle: "Vinyl Wraps in San Antonio & Boerne, TX | Elite Auto Spa",
     metaDesc:
-      "Full color changes and custom accents with premium wrap films in Boerne and Greater San Antonio. Request a wrap consultation from Elite Auto Spa.",
+      "Full color changes and custom accents with premium wrap films in San Antonio, Boerne and the Texas Hill Country. Request a wrap consultation from Elite Auto Spa.",
     image: "/assets/images/projects/vinyl-wrap.webp",
     imageAlt: "Modern pickup truck wrapped in satin color-shift vinyl in a studio",
     intro:
@@ -317,7 +322,7 @@ export const SERVICES = [
       { t: "Final inspection", d: "We inspect seams and edges, then share care guidance." }
     ],
     faqs: [
-      { q: "Does a wrap protect my paint?", a: "A wrap can help shield factory paint from everyday wear, though it is not the same as paint protection film for impact resistance." },
+      { q: "Does a wrap protect my paint?", a: "A vinyl wrap helps shield factory paint from everyday wear, but it isn't impact protection. For a color change that also protects like film, ask about color-change PPF, backed by a 10-year warranty." },
       { q: "Can I remove the wrap later?", a: "Wraps are designed to be removable with proper technique. We'll discuss expectations for your specific film and paint." },
       { q: "What finishes are available?", a: "Options typically include gloss, satin, matte, and specialty color-shift films. We'll show you samples during your consult." },
       { q: "How do I care for a wrap?", a: "Wraps have specific care needs — we'll provide simple guidance to help maintain the finish." }
@@ -333,20 +338,20 @@ export const SERVICES = [
     path: "/services/mobile-detailing.html",
     short: "Mobile Detailing",
     eyebrow: "Detailing",
-    h1: "Detailing in Boerne & San Antonio",
+    h1: "Detailing in San Antonio & Boerne",
     metaTitle:
-      "Mobile & In-Shop Detailing in Boerne & San Antonio, TX | Elite Auto Spa",
+      "Mobile & In-Shop Detailing in San Antonio & Boerne, TX | Elite Auto Spa",
     metaDesc:
-      "Interior and exterior detailing with mobile options where available in Boerne and Greater San Antonio. Request a detailing quote from Elite Auto Spa.",
+      "Interior and exterior detailing at our San Antonio shop or at your home or office. Request a detailing quote from Elite Auto Spa.",
     image: "/assets/images/projects/mobile-detailing.webp",
     imageAlt: "Technician steam-cleaning the interior of a luxury car",
     intro:
-      "Thorough interior and exterior detailing to refresh your vehicle — with mobile service options available for qualifying jobs, subject to location and on-site conditions.",
+      "Thorough interior and exterior detailing at our San Antonio shop or at your home or office. Our mobile van brings its own water and power. Mobile detailing is free within 25 miles of our shop and $0.50 per mile beyond.",
     benefitsHeading: "A detail done with showroom care",
     benefits: [
       { t: "Interior refresh", d: "Careful cleaning of surfaces, carpets, and upholstery." },
       { t: "Exterior detail", d: "Wash, decontamination, and finishing for a clean, bright look." },
-      { t: "Mobile options", d: "Available for qualifying services where power and water access allow." },
+      { t: "Fully self-contained", d: "Our mobile van carries its own water and power." },
       { t: "Tailored packages", d: "We'll recommend a package that fits your vehicle and goals." }
     ],
     process: [
@@ -356,7 +361,7 @@ export const SERVICES = [
       { t: "Walkthrough", d: "We review the results and any recommended follow-up care." }
     ],
     faqs: [
-      { q: "Do you offer mobile detailing?", a: "We offer mobile service options for qualifying detailing services in Boerne and Greater San Antonio. Availability depends on the service, location, and on-site conditions such as power and water access." },
+      { q: "Do you offer mobile detailing?", a: "Yes. Detailing is our mobile service. Mobile detailing is free within 25 miles of our shop and $0.50 per mile beyond. Everything else, including PPF, ceramic, tint and paint correction, is done at our shop." },
       { q: "What's included in a detail?", a: "Packages vary by vehicle and needs. Contact us and we'll recommend interior, exterior, or combined services that fit." },
       { q: "How long does detailing take?", a: "Timing depends on the package and the vehicle's condition. We'll provide an estimate when we scope your job." },
       { q: "Can detailing be combined with coatings?", a: "Yes. Detailing pairs well with paint correction and ceramic coatings for a longer-lasting finish." }
@@ -372,10 +377,10 @@ export const SERVICES = [
     path: "/services/paint-correction.html",
     short: "Paint Correction",
     eyebrow: "Paint Correction",
-    h1: "Paint Correction in Boerne & San Antonio",
-    metaTitle: "Paint Correction in Boerne & San Antonio, TX | Elite Auto Spa",
+    h1: "Paint Correction in San Antonio & Boerne",
+    metaTitle: "Paint Correction in San Antonio & Boerne, TX | Elite Auto Spa",
     metaDesc:
-      "Multi-stage paint correction to help reduce swirls and restore clarity in Boerne and Greater San Antonio. Request a quote from Elite Auto Spa.",
+      "Multi-stage paint correction to help reduce swirls and restore clarity in San Antonio, Boerne and the Texas Hill Country. Request a quote from Elite Auto Spa.",
     image: "/assets/images/projects/paint-correction.webp",
     imageAlt: "Technician machine-polishing the glossy door panel of a luxury car",
     intro:
@@ -410,11 +415,11 @@ export const SERVICES = [
     path: "/services/vehicle-restoration.html",
     short: "Vehicle Restoration",
     eyebrow: "Restoration",
-    h1: "Vehicle Restoration in Boerne & San Antonio",
+    h1: "Vehicle Restoration in San Antonio & Boerne",
     metaTitle:
-      "Vehicle Restoration in Boerne & San Antonio, TX | Elite Auto Spa",
+      "Vehicle Restoration in San Antonio & Boerne, TX | Elite Auto Spa",
     metaDesc:
-      "Refinishing and revival work for cherished and classic vehicles in Boerne and Greater San Antonio. Request a restoration consultation from Elite Auto Spa.",
+      "Refinishing and revival work for cherished and classic vehicles in San Antonio, Boerne and the Texas Hill Country. Request a restoration consultation from Elite Auto Spa.",
     image: "/assets/images/projects/restoration.webp",
     imageAlt: "Classic vintage car with restored glossy paint in a premium workshop",
     intro:
@@ -451,13 +456,13 @@ export const SERVICES = [
     eyebrow: "Overspray Removal & Undercarriage",
     h1: "Overspray Removal & Undercarriage Cleaning",
     metaTitle:
-      "Overspray Removal & Undercarriage Cleaning in Boerne & San Antonio | Elite Auto Spa",
+      "Overspray Removal & Undercarriage Cleaning in San Antonio & Boerne | Elite Auto Spa",
     metaDesc:
-      "Overspray removal and detailed undercarriage cleaning for vehicles in Boerne and Greater San Antonio. Request a quote from Elite Auto Spa.",
+      "Overspray removal and detailed undercarriage cleaning for vehicles in San Antonio, Boerne and the Texas Hill Country. Request a quote from Elite Auto Spa.",
     image: "/assets/images/projects/paint-correction.webp",
     imageAlt: "Detailed cleaning work on a luxury vehicle surface under studio light",
     intro:
-      "Specialized overspray removal and detailed undercarriage cleaning to address contamination and buildup that standard washes leave behind.",
+      "Overspray removal and detailed undercarriage cleaning, both done at our San Antonio shop, for contamination and buildup that standard washes leave behind.",
     benefitsHeading: "Specialized cleanup, done carefully",
     benefits: [
       { t: "Overspray removal", d: "Careful removal of paint or coating overspray from affected surfaces." },
@@ -473,7 +478,7 @@ export const SERVICES = [
     ],
     faqs: [
       { q: "Can you remove all overspray?", a: "Results depend on the type of overspray and how long it has been on the surface. We'll assess the vehicle and set clear expectations before starting." },
-      { q: "Why clean the undercarriage?", a: "The undercarriage collects buildup that standard washes miss. Detailed cleaning can help address contamination in these areas." },
+      { q: "Why clean the undercarriage?", a: "The undercarriage collects buildup that standard washes miss. We clean it at our shop, where the vehicle can be lifted and reached properly." },
       { q: "Is the process safe for my paint?", a: "We use methods intended to protect the finish during cleanup and will explain the approach for your vehicle." },
       { q: "How do I get started?", a: "Reach out with details and photos if possible. We'll review and recommend the right service." }
     ],

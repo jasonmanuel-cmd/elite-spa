@@ -28,7 +28,8 @@ const serviceLinks = [
   ["Vinyl Wraps", "/services/vinyl-wraps.html"],
   ["Mobile Detailing", "/services/mobile-detailing.html"],
   ["Paint Correction", "/services/paint-correction.html"],
-  ["Vehicle Restoration", "/services/vehicle-restoration.html"]
+  ["Vehicle Restoration", "/services/vehicle-restoration.html"],
+  ["Overspray & Undercarriage", "/services/overspray-removal.html"]
 ];
 
 /* ------------------------------ LOCATIONS ------------------------------ */
@@ -50,8 +51,17 @@ function locationPage(loc) {
     )
     .join("\n");
 
+  const locationSchema = loc.serviceArea
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "Automotive restyling services for Boerne, TX",
+        provider: { "@id": `${SITE.origin}/#business` },
+        areaServed: { "@type": "City", name: "Boerne" }
+      }
+    : { "@context": "https://schema.org", ...businessNode };
   const jsonld = [
-    { "@context": "https://schema.org", ...businessNode },
+    locationSchema,
     breadcrumbLd(trail),
     {
       "@context": "https://schema.org",
@@ -150,21 +160,22 @@ const LOCATIONS = [
     metaTitle:
       "Auto Detailing, PPF & Ceramic Coatings in Boerne, TX | Elite Auto Spa",
     metaDesc:
-      "Elite Auto Spa is a premium automotive restyling showroom in Boerne, TX offering PPF, ceramic coatings, window tint, wraps, detailing, and restoration.",
+      "Elite Auto Spa serves Boerne from its San Antonio shop with paint protection film, ceramic coatings, window tint, wraps, detailing, and restoration.",
     intro:
-      "Our showroom is based in Boerne, in the Texas Hill Country. Bring your vehicle in for protection, restyling, and detailing performed with showroom-level care.",
+      "Elite Auto Spa serves Boerne from our shop at 4949 N Loop 1604 W, Suite 502, San Antonio. Bring your vehicle to the shop for PPF, ceramic and tint, or book mobile detailing at your home in Boerne.",
     pointsHeading: "Why Boerne drivers choose Elite Auto Spa",
     points: [
-      { t: "Local showroom", d: "A dedicated space in Boerne built around protection and finish quality." },
+      { t: "Nearby shop", d: "Our San Antonio shop on N Loop 1604 W is a short drive from Boerne." },
       { t: "Hill Country driving", d: "Protection options suited to the roads and sun exposure many locals face." },
       { t: "Full service range", d: "From PPF and coatings to detailing and restoration under one roof." },
-      { t: "Mobile options", d: "Mobile service available for qualifying jobs, subject to on-site conditions." }
+      { t: "Mobile detailing in Boerne", d: "Boerne is inside our mobile range. We bring our own water and power." }
     ],
     faqs: [
-      { q: "Where are you located in Boerne?", a: "We're at 108 Scheele Rd, Unit 3, Boerne, TX 78015. Call (830) 431-2088 to plan your visit." },
-      { q: "Do you serve areas near Boerne?", a: "Yes. We serve Boerne and the Greater San Antonio area. Mobile service is available for qualifying jobs depending on location and conditions." },
-      { q: "What are your hours?", a: "Monday–Friday 9:00 AM–5:00 PM, Saturday by appointment only, and closed Sunday." }
-    ]
+      { q: "Do you have a shop in Boerne?", a: "No. Our shop is at 4949 N Loop 1604 W, Suite 502, San Antonio, TX 78249, and we serve Boerne from there. Mobile detailing comes to you in Boerne. Call (830) 431-2088 to plan your visit." },
+      { q: "Do you serve areas near Boerne?", a: "Yes. We serve Boerne, the Hill Country and Greater San Antonio. Mobile detailing is free within 25 miles of our shop and $0.50 per mile beyond. All other services are done at our San Antonio shop." },
+      { q: "What are your hours?", a: "Monday–Friday 9:00 AM–5:00 PM. Saturday drop-off by arrangement; otherwise closed weekends." }
+    ],
+    serviceArea: true
   },
   {
     path: "/locations/san-antonio-tx.html",
@@ -173,20 +184,20 @@ const LOCATIONS = [
     metaTitle:
       "PPF, Ceramic Coatings & Detailing for San Antonio, TX | Elite Auto Spa",
     metaDesc:
-      "Elite Auto Spa serves Greater San Antonio with paint protection film, ceramic coatings, window tint, wraps, detailing, and restoration from our Boerne showroom.",
+      "Elite Auto Spa serves Greater San Antonio with paint protection film, ceramic coatings, window tint, wraps, detailing, and restoration from its San Antonio shop.",
     intro:
-      "We proudly serve Greater San Antonio from our Boerne showroom, with mobile service options for qualifying jobs across the metro area.",
+      "Our shop is at 4949 N Loop 1604 W, Suite 502, San Antonio. Mobile detailing comes to you across the metro.",
     pointsHeading: "Serving the Greater San Antonio metro",
     points: [
       { t: "Metro coverage", d: "Serving Greater San Antonio and surrounding communities." },
-      { t: "Showroom quality", d: "The same careful, finish-focused work our showroom is known for." },
+      { t: "Shop quality", d: "The same careful, finish-focused work our shop is known for." },
       { t: "Complete services", d: "PPF, coatings, tint, wraps, detailing, correction, and restoration." },
-      { t: "Mobile availability", d: "Mobile service for qualifying jobs, based on location and access." }
+      { t: "Mobile detailing", d: "Free within 25 miles of our shop; $0.50 per mile beyond." }
     ],
     faqs: [
-      { q: "Do you come to San Antonio?", a: "We offer mobile service options for qualifying jobs in Greater San Antonio, subject to location and on-site conditions such as power and water access. Many services are performed at our Boerne showroom." },
-      { q: "How far do you travel?", a: "Coverage depends on the service and scheduling. Contact us with your location and we'll confirm availability." },
-      { q: "Can I visit the showroom?", a: "Absolutely. Our showroom is at 108 Scheele Rd, Unit 3, Boerne, TX 78015 — a short drive from much of the metro." }
+      { q: "Where is your shop?", a: "Our shop is in San Antonio at 4949 N Loop 1604 W, Suite 502. Detailing can also come to you; everything else is done at the shop." },
+      { q: "How far do you travel?", a: "Mobile detailing is free within 25 miles of our shop and $0.50 per mile beyond. All other services are done at our shop." },
+      { q: "Can I visit the shop?", a: "Absolutely. Our shop is at 4949 N Loop 1604 W, Suite 502, San Antonio, TX 78249. Open Monday to Friday, 9 AM to 5 PM." }
     ]
   }
 ];
@@ -230,7 +241,7 @@ ${breadcrumb(trail)}
         <div class="section-head reveal">
           <span class="eyebrow">Our Work</span>
           <h1 id="gallery-title">Project gallery</h1>
-          <p class="lead">A selection of protection, wrap, and detailing work. Placeholder imagery shown &mdash; replace with approved project photos before launch.</p>
+          <p class="lead">A selection of protection, wrap, and detailing work from our shop.</p>
         </div>
         <div class="gallery-grid">${cards}
         </div>
@@ -253,9 +264,9 @@ ${ctaBand("Like what you see? Let's talk about your vehicle.")}
 
   return {
     out: "gallery.html",
-    title: "Project Gallery | Elite Auto Spa — Boerne & San Antonio, TX",
+    title: "Project Gallery | Elite Auto Spa — San Antonio & Boerne, TX",
     description:
-      "Browse a selection of paint protection film, ceramic coating, window tint, wrap, detailing, and restoration work from Elite Auto Spa in Boerne, TX.",
+      "Browse a selection of paint protection film, ceramic coating, window tint, wrap, detailing, and restoration work from Elite Auto Spa in San Antonio, TX.",
     canonical: "/gallery.html",
     extraScripts: ["/assets/js/gallery-lightbox.js"],
     jsonld: [breadcrumbLd(trail)],
@@ -293,7 +304,7 @@ ${breadcrumb(trail)}
         <div class="page-hero__inner">
           <span class="eyebrow reveal">About Us</span>
           <h1 id="about-title" class="reveal" data-delay="1">A showroom experience, not a car wash</h1>
-          <p class="lead reveal" data-delay="2">Elite Auto Spa is a premium automotive restyling showroom in Boerne, TX, serving Greater San Antonio with protection, restyling, detailing, and restoration.</p>
+          <p class="lead reveal" data-delay="2">Elite Auto Spa is a premium automotive restyling shop in San Antonio, TX, serving Greater San Antonio, Boerne and the Hill Country with protection, restyling, detailing, and restoration.</p>
         </div>
       </div>
     </section>
@@ -303,7 +314,7 @@ ${breadcrumb(trail)}
         <div class="prose reveal">
           <h2 id="about-story">Our approach</h2>
           <p>We built Elite Auto Spa around a simple idea: your vehicle deserves careful, finish-focused work in a space designed for it. From paint protection film and ceramic coatings to window tint, wraps, detailing, correction, and restoration, every service is performed with showroom-level attention.</p>
-          <p>We're proud to serve Boerne and the Greater San Antonio area, with mobile service options for qualifying jobs. Whether you're protecting a new vehicle or reviving a cherished classic, we'll help you choose the right approach and set clear expectations along the way.</p>
+          <p>We're proud to serve Greater San Antonio, Boerne and the Hill Country, with mobile detailing that comes to your home or office. Whether you're protecting a new vehicle or reviving a cherished classic, we'll help you choose the right approach and set clear expectations along the way.</p>
           <p class="disclaimer"><strong>Business details:</strong> Elite Auto Spa is the DBA of Elite Mobile Detail LLC.</p>
         </div>
       </div>
@@ -326,9 +337,9 @@ ${ctaBand("Come experience the difference")}
 
   return {
     out: "about.html",
-    title: "About Elite Auto Spa | Restyling Showroom in Boerne, TX",
+    title: "About Elite Auto Spa | Restyling Shop in San Antonio, TX",
     description:
-      "Elite Auto Spa is a premium automotive restyling showroom in Boerne, TX serving Greater San Antonio with PPF, ceramic coatings, tint, wraps, detailing, and restoration.",
+      "Elite Auto Spa is a premium automotive restyling shop in San Antonio, TX serving Greater San Antonio, Boerne and the Hill Country with PPF, ceramic coatings, tint, wraps, detailing, and restoration.",
     canonical: "/about.html",
     jsonld: [
       { "@context": "https://schema.org", ...businessNode },
@@ -342,13 +353,13 @@ export const aboutPageObj = aboutPage();
 /* ---------------------------------- FAQ --------------------------------- */
 export const FAQS = [
   { q: "What is paint protection film and is it worth it in Texas?", a: "Paint protection film (PPF) is a clear, durable urethane film applied over your vehicle's paint to help guard against rock chips, road debris, and minor abrasions. In Texas, where highway driving and sun exposure are common, many owners choose PPF on high-impact areas such as the hood, bumper, and mirrors to help preserve the finish." },
-  { q: "How long do ceramic coatings last?", a: "Longevity depends on the specific product, the number of layers, how the vehicle is used, and how it is maintained. Manufacturers publish a range of durability estimates. We recommend confirming the expected lifespan of the specific coating we apply, along with the maintenance required to support it." },
+  { q: "How long do ceramic coatings last?", a: "We apply APEX graphene ceramic coating, backed by an 8-year warranty and recorded on your Carfax. We'll go over the simple care routine that keeps it performing." },
   { q: "What is the difference between ceramic coating and PPF?", a: "Ceramic coating is a liquid polymer that cures to a hard, hydrophobic layer that makes cleaning easier and adds gloss, but it is not designed to stop rock chips. Paint protection film is a thicker physical film built to absorb impact from debris. Many owners combine both: PPF on impact zones and ceramic coating over the rest." },
   { q: "How dark can window tint legally be in Texas?", a: "Texas regulates window tint by visible light transmission (VLT) and by window position, and rules can change. Because legal limits vary and are updated periodically, please confirm current Texas tint regulations with official state sources before choosing a shade. We are happy to walk you through compliant options." },
-  { q: "Do you offer mobile detailing in Boerne and San Antonio?", a: "We offer mobile service options for qualifying detailing services in Boerne and the Greater San Antonio area. Availability depends on the service, location, and on-site conditions such as power and water access. Contact us and we'll confirm whether mobile service fits your request." },
+  { q: "Do you offer mobile detailing in Boerne and San Antonio?", a: "Yes. Detailing is our mobile service, and our van brings its own water and power to your home or office in San Antonio, Boerne and nearby. Mobile detailing is free within 25 miles of our shop and $0.50 per mile beyond. PPF, ceramic coatings, tint and all other services are done at our shop." },
   { q: "How do I request a quote from Elite Auto Spa?", a: "Use the Get a Quote button to open our quick multi-step form, or call (830) 431-2088. Share your vehicle details and the service you're interested in, and we'll follow up during business hours." },
-  { q: "What is your cancellation policy?", a: "Cancellations within 24 hours that are not rescheduled may be subject to a 25% cancellation fee. Please confirm current terms before booking." },
-  { q: "Do you offer warranties?", a: "Warranty coverage depends on the specific product and service. We'll explain any applicable manufacturer or workmanship warranty for the products we recommend before you commit." },
+  { q: "What is your cancellation policy?", a: "There's no cancellation fee. We just ask for at least 24 hours' notice if you need to cancel or reschedule." },
+  { q: "Do you offer warranties?", a: "Yes. Clear NOVASHIELD paint protection film: 12-year warranty. Color-change PPF: 10-year warranty. APEX graphene ceramic coating: 8-year warranty. NOVASHIELD nano-ceramic window tint: lifetime warranty. PPF and ceramic installs are reported to Carfax." },
   { q: "How should I maintain my vehicle after service?", a: "Aftercare varies by service — coatings, film, and wraps each have specific needs. We provide simple maintenance guidance so your results last as long as possible." }
 ];
 
@@ -373,7 +384,7 @@ ${breadcrumb(trail)}
         <div class="section-head reveal">
           <span class="eyebrow">Answers</span>
           <h1 id="faq-title">Frequently asked questions</h1>
-          <p class="lead">Helpful information about our services in Boerne and Greater San Antonio. Still have questions? Call ${SITE.phone}.</p>
+          <p class="lead">Helpful information about our services in San Antonio, Boerne and the Texas Hill Country. Still have questions? Call ${SITE.phone}.</p>
         </div>
         <div class="faq-list">${items}
         </div>
@@ -387,7 +398,7 @@ ${ctaBand("Didn't find your answer? Let's talk.")}
     out: "faq.html",
     title: "FAQ | Elite Auto Spa — PPF, Ceramic Coatings, Tint & More",
     description:
-      "Answers to common questions about paint protection film, ceramic coatings, window tint, detailing, and more at Elite Auto Spa in Boerne & San Antonio, TX.",
+      "Answers to common questions about paint protection film, ceramic coatings, window tint, detailing, and more at Elite Auto Spa in San Antonio & Boerne, TX.",
     canonical: "/faq.html",
     jsonld: [
       {
@@ -426,11 +437,11 @@ ${breadcrumb(trail)}
 
         <div class="contact-grid">
           <div class="contact-card reveal">
-            <h2>Visit the showroom</h2>
+            <h2>Visit the shop</h2>
             <address>
               <strong class="legal-name">Elite Auto Spa</strong><br />
-              108 Scheele Rd, Unit 3<br />
-              Boerne, TX 78015
+              ${SITE.street}<br />
+              ${SITE.city}, ${SITE.region} ${SITE.postal}
             </address>
             <p class="contact-line"><a class="btn btn--ghost" href="tel:${SITE.phoneHref}">Call ${SITE.phone}</a></p>
             <p class="contact-line"><a class="link" href="mailto:${SITE.email}">${SITE.email}</a></p>
@@ -438,12 +449,12 @@ ${breadcrumb(trail)}
             <h3>Hours</h3>
             <ul class="hours-list">
               <li><span>Mon&ndash;Fri</span><span>9:00 AM &ndash; 5:00 PM</span></li>
-              <li><span>Saturday</span><span>By appointment</span></li>
+              <li><span>Saturday</span><span>Drop-off by arrangement</span></li>
               <li><span>Sunday</span><span>Closed</span></li>
             </ul>
 
             <h3>Service area</h3>
-            <p>Boerne and Greater San Antonio, with mobile options for qualifying jobs.</p>
+            <p>Greater San Antonio, Boerne and the Hill Country. Mobile detailing is free within 25 miles of our shop and $0.50 per mile beyond.</p>
           </div>
 
           <div class="contact-card contact-card--cta reveal" data-delay="1">
@@ -455,8 +466,8 @@ ${breadcrumb(trail)}
 
             <div class="map-embed">
               <iframe
-                title="Map showing Boerne, TX service area"
-                src="https://www.google.com/maps?q=Boerne,+TX+78015&output=embed"
+                title="Map to Elite Auto Spa, 4949 N Loop 1604 W, San Antonio"
+                src="https://www.google.com/maps?q=4949+N+Loop+1604+W+Suite+502,+San+Antonio,+TX+78249&output=embed"
                 loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
           </div>
@@ -468,9 +479,9 @@ ${breadcrumb(trail)}
 
   return {
     out: "contact.html",
-    title: "Contact Elite Auto Spa | Boerne & San Antonio, TX",
+    title: "Contact Elite Auto Spa | San Antonio & Boerne, TX",
     description:
-      "Contact Elite Auto Spa in Boerne, TX. Call (830) 431-2088, email us, or request a quote for PPF, ceramic coatings, window tint, wraps, detailing, and restoration.",
+      "Contact Elite Auto Spa in San Antonio, TX. Call (830) 431-2088, email us, or request a quote for PPF, ceramic coatings, window tint, wraps, detailing, and restoration.",
     canonical: "/contact.html",
     jsonld: [
       { "@context": "https://schema.org", ...businessNode },

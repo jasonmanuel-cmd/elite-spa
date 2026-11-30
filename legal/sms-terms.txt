@@ -1,12 +1,12 @@
 
 SMS Terms & Conditions
-Last updated: August 12, 2025
+Last updated: November 30, 2026
 
  
 
 Program Name: Elite Auto Spa SMS Alerts
 Company Legal Name: Elite Mobile Detail LLC DBA: Elite Auto Spa
-Website: https://eliteautospasa.com
+Website: https://www.eliteautospatx.com
 Contact Email: contact@eliteautospasa.com
 Contact Phone: 830-431-2088
 SMS Sending Number: 830-431-2088
@@ -14,8 +14,7 @@ SMS Sending Number: 830-431-2088
  
 
 1. Program Description
-Elite Auto Spa offers SMS alerts to provide customers with appointment reminders, service updates, detailing
-completion alerts, and promotional offers. Message frequency varies based on your interactions and preferences.
+Elite Auto Spa offers SMS messages for quote follow-up, appointment reminders, service updates, and detailing completion alerts. Promotional offers are sent only to customers who separately opt in. Message frequency varies based on your interactions and preferences.
 
  
 
@@ -30,7 +29,7 @@ Message and data rates may apply to each message sent or received, in accordance
  
 
 4. Opt-In
-By providing your mobile number and opting in (e.g., via website form, text keyword, or booking confirmation), you consent to receive recurring SMS messages from Elite Auto Spa.
+By providing your mobile number and opting in (for example, via the website form, text keyword, or booking confirmation), you consent to receive recurring SMS messages from Elite Auto Spa. Promotional messages require a separate optional opt-in and are not required to request a quote or receive service.
 
  
 
@@ -47,7 +46,7 @@ Phone: 830-431-2088
  
 
 7. Privacy Policy
-We respect your privacy. Your information will not be sold, rented, or shared with third parties for marketing purposes. We may share data only with service providers who assist in delivering our SMS messages. View our full Privacy Policy here: https://eliteautospasa.com/privacy-policy.
+We respect your privacy. Your information will not be sold, rented, or shared with third parties for marketing purposes. We may share data only with service providers who assist in delivering our SMS messages. View our full Privacy Policy here: https://www.eliteautospatx.com/privacy-policy.html.
 
  
 
@@ -57,9 +56,8 @@ Our messages are supported on most major U.S. wireless carriers, including but n
  
 
 9. Changes to Terms
-We may revise these SMS Terms & Conditions at any time. Any changes will be effective immediately upon posting on our website. Example SMS Footer for Compliance:
-"Elite Auto Spa Alerts: Msg&Data rates may apply. Reply STOP to cancel, HELP for help. T&C:
-eliteautospasa.com/terms Privacy: eliteautospasa.com/privacy-policy"
+We may revise these SMS Terms & Conditions at any time. Any changes will be effective immediately upon posting on our website. Example SMS footer:
+"Elite Auto Spa Alerts: Msg & data rates may apply. Reply STOP to cancel, HELP for help. Terms: https://www.eliteautospatx.com/sms-terms.html Privacy: https://www.eliteautospatx.com/privacy-policy.html"
 
 ​
 
@@ -67,7 +65,7 @@ eliteautospasa.com/terms Privacy: eliteautospasa.com/privacy-policy"
 
 Heavy soiled interiors (excessive dog hair, vomit, blood, mud) WILL be subject to additional charges. We will notify you of additional charges once we arrive.
 
-Cancelations within 24 hours of the appointment that are not rescheduled at the time of cancelation will be subject to a cancelation fee totaling 25% of the reservation value. If the cancelation is made due to acts of God or an emergency please let us know when you contact us and we will be happy to work with you.
+There is no cancellation fee. Please give us at least 24 hours' notice if you need to cancel or reschedule.
 
 All reservations are made based on an ESTIMATED ARRIVAL TIME. This means we will do our best to arrive at the scheduled time but could arrive before or after. If you have a tight schedule or need your vehicle completed by a certain time, LET US KNOW AT THE TIME YOU MAKE THE APPOINTMENT so we can make the proper arrangements.
 

@@ -74,3 +74,8 @@ test("preview-only search exclusion does not noindex the canonical production do
     rule.has?.some((matcher) => matcher.type === "host" && matcher.value === "elite-spa-ten.vercel.app")
   ));
 });
+
+test("the homepage makes no unsupported price or savings claims", () => {
+  const html = read("index.html");
+  assert.doesNotMatch(html, /\$1,795|\$695|no one can beat.*price|free wax/i);
+});

@@ -96,7 +96,7 @@
     if (chip) {
       chip.setAttribute("data-state", open ? "open" : "closed");
       var txt = chip.querySelector("[data-live-text]");
-      if (txt) txt.textContent = (open ? "Open now" : "Closed") + " · Boerne " + label.replace(" CT", "");
+       if (txt) txt.textContent = (open ? "Open now" : "Closed") + " · San Antonio " + label.replace(" CT", "");
     }
   }
   if (clocks.length || statuses.length || chip) {

@@ -61,6 +61,7 @@
   var current = 0;
   var inFlight = false;
   var submissionLocked = false;
+  var submissionId = "";
   var requestTimeoutMs = 15000;
   // Keep feedback visible when navigating steps or reopening the modal.
   if (statusEl) form.insertBefore(statusEl, form.querySelector('.form-nav'));
@@ -245,6 +246,12 @@
     formData.forEach(function (value, key) {
       if (typeof value === "string") payload[key] = value;
     });
+    // Unchecked checkboxes are omitted by FormData; the API must always receive
+    // an explicit choice for both consent types.
+    payload.sms_consent = form.elements.sms_consent.checked ? "yes" : "no";
+    payload.sms_marketing_consent = form.elements.sms_marketing_consent.checked ? "yes" : "no";
+    submissionId = submissionId || createSubmissionId();
+    payload._submission_id = submissionId;
     inFlight = true;
     setLoading(true);
     if (statusEl) statusEl.hidden = true;
@@ -299,6 +306,16 @@
         controls.forEach(function (control, index) { control.disabled = disabledBefore[index]; });
         setLoading(false);
       });
+  }
+
+  function createSubmissionId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID();
+    }
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (token) {
+      var value = Math.floor(Math.random() * 16);
+      return (token === "x" ? value : (value & 0x3) | 0x8).toString(16);
+    });
   }
 
   function setLoading(isLoading) {

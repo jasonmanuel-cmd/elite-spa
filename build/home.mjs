@@ -31,9 +31,9 @@ export function home(content = shop) {
       <div class="container"><div class="hero__inner">
         <span class="eyebrow">Premium Automotive Restyling</span>
         <h1 id="hero-title"><span class="text-gradient">Revitalize Your Ride.</span></h1>
-        <p class="lead">Paint protection film, ceramic coatings, window tint and detailing in Boerne and Greater San Antonio.</p>
+        <p class="lead">Paint protection film, APEX ceramic coatings, NOVASHIELD window tint and detailing in San Antonio, Boerne and the Texas Hill Country.</p>
         <div class="btn-row">${quote}${call}</div>
-        <p class="trust-line"><span>Boerne showroom</span><span>Greater San Antonio</span></p>
+        <p class="trust-line"><span>San Antonio shop</span><span>Boerne &amp; Hill Country</span></p>
       </div></div>
       <div class="film-credit">${content.poster ? "" : "<small>Showroom concept</small>"}${heroSources.length ? playControl("hero-film") : ""}</div>
     </section>
@@ -53,8 +53,8 @@ export function home(content = shop) {
       <div class="reveal"><span class="eyebrow">Why Elite Auto Spa</span><h2 id="why-title">A showroom experience, not a car wash</h2><p class="lead">Look closely at the panel edges, the clarity of the glass and the reflection in the paint. Tell us what you want to protect or change.</p><a class="btn btn--ghost" href="/about.html">About the shop</a></div>
     </div></section>
     ${content.review ? `<section class="container testimonial shop-review"><span class="eyebrow">Customer review</span><blockquote>${esc(content.review.text)}</blockquote><cite>${esc(content.review.author)} · <a href="${esc(content.review.url)}">Google review</a></cite></section>` : ""}
-    <section class="section" id="service-area" aria-labelledby="area-title"><div class="container"><div class="cta-band reveal"><span class="eyebrow">Service area</span><h2 id="area-title">Boerne &amp; Greater San Antonio</h2>
-      <p>Visit the Boerne showroom or ask about mobile detailing at your address.</p><div class="btn-row"><a class="btn btn--ghost" href="/locations/boerne-tx.html">Boerne details</a><a class="btn btn--ghost" href="/locations/san-antonio-tx.html">San Antonio details</a></div></div></div></section>
+    <section class="section" id="service-area" aria-labelledby="area-title"><div class="container"><div class="cta-band reveal"><span class="eyebrow">Service area</span><h2 id="area-title">San Antonio, Boerne &amp; the Texas Hill Country</h2>
+      <p>Visit our San Antonio shop for PPF, ceramic, tint, wraps and correction. Mobile detailing comes to your address.</p><div class="btn-row"><a class="btn btn--ghost" href="/locations/boerne-tx.html">Boerne details</a><a class="btn btn--ghost" href="/locations/san-antonio-tx.html">San Antonio details</a></div></div></div></section>
     <section class="section" id="faq" aria-labelledby="faq-title"><div class="container narrow"><div class="section-head reveal"><span class="eyebrow">Answers</span><h2 id="faq-title">Frequently asked questions</h2></div>
       <div class="faq-list">${FAQS.slice(0,6).map(f=>`<details class="faq-item"><summary>${f.q}<span class="faq-item__icon" aria-hidden="true"></span></summary><div class="faq-item__body"><p>${f.a}</p></div></details>`).join("")}</div></div></section>
     <div class="container shop-promo"><a data-open-quote aria-label="Request a detailing quote from Elite Auto Spa" href="/contact.html"><img src="/assets/images/brand/promo.webp" alt="" loading="lazy" width="1097" height="234"></a></div>
