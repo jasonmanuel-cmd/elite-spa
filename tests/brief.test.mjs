@@ -115,6 +115,8 @@ test("homepage and service schemas establish their local entity and canonical se
 
 test("visitor-facing copy avoids generic luxury and AI-style phrasing", () => {
   const bannedPhrases = [
+    /\bpremium\b/i,
+    /\bluxury\b/i,
     /premium automotive restyling/i,
     /showroom-level/i,
     /\btailored\b/i,
@@ -133,6 +135,41 @@ test("visitor-facing copy avoids generic luxury and AI-style phrasing", () => {
     }
     dom.window.close();
   }
+});
+
+test("illustrative imagery is not presented as completed Elite Auto Spa work", () => {
+  const gallery = new JSDOM(read("gallery.html"));
+  const galleryText = gallery.window.document.body.textContent;
+
+  assert.match(galleryText, /Illustrative service imagery/i);
+  assert.match(galleryText, /not customer vehicles or documented Elite Auto Spa projects/i);
+  assert.doesNotMatch(galleryText, /\bOur Work\b|Project gallery|from our shop/i);
+  gallery.window.close();
+
+  for (const path of pages.filter((page) => page.startsWith("services/")).concat([
+    "about.html",
+    "locations/boerne-tx.html",
+    "locations/san-antonio-tx.html"
+  ])) {
+    const dom = new JSDOM(read(path));
+    assert.match(
+      dom.window.document.querySelector(".image-disclaimer")?.textContent ?? "",
+      /Illustrative image/i,
+      path
+    );
+    dom.window.close();
+  }
+});
+
+test("supporting repository copy retains current business facts and avoids removed luxury wording", () => {
+  const readme = read("README.md");
+  const packageJson = read("package.json");
+  const styles = read("assets/css/styles.css");
+
+  assert.match(readme, /4949 N Loop 1604 W, Suite 502, San Antonio, TX 78249/);
+  assert.doesNotMatch(readme, /108 Scheele Rd|78015/i);
+  assert.doesNotMatch(packageJson, /premium automotive restyling/i);
+  assert.doesNotMatch(styles, /premium automotive restyling/i);
 });
 
 test("service-area stats place San Antonio in a full-width location card above three metrics", () => {

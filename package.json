@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@10.15.0",
-  "description": "Elite Auto Spa — premium automotive restyling website (static HTML/CSS/JS).",
+  "description": "Elite Auto Spa automotive restyling website (static HTML/CSS/JS).",
   "scripts": {
     "build": "node build/build.mjs",
     "dev": "serve -l 3000 .",

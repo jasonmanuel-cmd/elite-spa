@@ -99,6 +99,7 @@ ${breadcrumb(trail)}
     <section class="page-hero" aria-labelledby="svc-title">
       <div class="page-hero__media">
         <img src="${s.image}" alt="${s.imageAlt}" width="1024" height="1024" loading="eager" decoding="async" />
+        <p class="image-disclaimer">Illustrative image — a service example, not a customer vehicle or completed Elite Auto Spa project.</p>
       </div>
       <div class="container">
         <div class="page-hero__inner">
@@ -193,7 +194,7 @@ export const SERVICES = [
       "NOVASHIELD paint protection film for San Antonio, Boerne and the Texas Hill Country. Request a quote from Elite Auto Spa.",
     image: "/assets/images/projects/ppf-detail.webp",
     imageAlt:
-      "Technician applying clear paint protection film to a glossy black hood",
+      "Illustrative paint protection film application on a glossy black hood",
     intro:
       "We install clear NOVASHIELD self-healing paint protection film to absorb rock chips, road debris, and minor abrasions. Clear film carries a 12-year warranty and color-change PPF a 10-year warranty; every install is reported to Carfax. Installed at our San Antonio shop.",
     benefitsHeading: "What paint protection film helps with",
@@ -232,7 +233,7 @@ export const SERVICES = [
     metaDesc:
       "APEX graphene ceramic coating for San Antonio, Boerne and the Texas Hill Country. Request a quote from Elite Auto Spa.",
     image: "/assets/images/projects/ceramic-coating.webp",
-    imageAlt: "Water beading on a freshly ceramic-coated metallic car surface",
+    imageAlt: "Illustrative close-up of water beading on a coated metallic surface",
     intro:
       "APEX graphene ceramic coating cures to a hard 10H, hydrophobic layer that adds depth and gloss and makes washing easier. It is backed by an 8-year warranty and reported to Carfax. Applied at our San Antonio shop.",
     benefitsHeading: "What a ceramic coating offers",
@@ -270,7 +271,7 @@ export const SERVICES = [
     metaDesc:
       "NOVASHIELD nano-ceramic window tint for San Antonio, Boerne and the Texas Hill Country. Request a quote from Elite Auto Spa.",
     image: "/assets/images/projects/window-tint.webp",
-    imageAlt: "Sleek dark luxury sedan with freshly tinted windows in a showroom",
+    imageAlt: "Illustrative dark sedan with tinted windows",
     intro:
       "NOVASHIELD nano-ceramic window film with 99.7% UV rejection and 98.7% IR rejection, backed by a lifetime warranty. We'll help you choose a legal shade. Whole-car packages include the windshield.",
     benefitsHeading: "Why owners choose window tint",
@@ -313,7 +314,7 @@ export const SERVICES = [
       "Change your vehicle's color or add custom accents with wrap films. Wraps can also help protect the paint underneath.",
     benefitsHeading: "What a vinyl wrap can do",
     benefits: [
-      { t: "Full color change", d: "Reimagine your vehicle with gloss, satin, matte, or color-shift films." },
+      { t: "Full color change", d: "Choose gloss, satin, matte, or color-shift film for a new color." },
       { t: "Custom accents", d: "Roof, mirrors, trim, and hood accents to change specific areas." },
       { t: "Paint underneath", d: "A wrap can help shield factory paint from everyday wear." },
       { t: "Reversible style", d: "Change the look now and revisit later with proper removal." }
@@ -347,7 +348,7 @@ export const SERVICES = [
     metaDesc:
       "Interior and exterior detailing at our San Antonio shop or at your home or office. Request a detailing quote from Elite Auto Spa.",
     image: "/assets/images/projects/mobile-detailing.webp",
-    imageAlt: "Technician steam-cleaning the interior of a luxury car",
+    imageAlt: "Illustrative interior detailing scene",
     intro:
       "Thorough interior and exterior detailing at our San Antonio shop or at your home or office. Our mobile van brings its own water and power. Mobile detailing is free within 25 miles of our shop and $0.50 per mile beyond.",
     benefitsHeading: "Mobile detailing at your home or office",
@@ -385,7 +386,7 @@ export const SERVICES = [
     metaDesc:
       "Multi-stage paint correction to help reduce swirls and restore clarity in San Antonio, Boerne and the Texas Hill Country. Request a quote from Elite Auto Spa.",
     image: "/assets/images/projects/paint-correction.webp",
-    imageAlt: "Technician machine-polishing the glossy door panel of a luxury car",
+    imageAlt: "Illustrative machine-polishing scene on a glossy door panel",
     intro:
       "Multi-stage machine polishing to help reduce swirl marks and restore clarity and depth — an ideal foundation before applying a ceramic coating.",
     benefitsHeading: "What paint correction addresses",
@@ -422,26 +423,26 @@ export const SERVICES = [
     metaTitle:
       "Vehicle Restoration in San Antonio & Boerne, TX | Elite Auto Spa",
     metaDesc:
-      "Refinishing and revival work for cherished and classic vehicles in San Antonio, Boerne and the Texas Hill Country. Request a restoration consultation from Elite Auto Spa.",
+      "Refinishing work for classic and older vehicles in San Antonio, Boerne and the Texas Hill Country. Request a restoration consultation from Elite Auto Spa.",
     image: "/assets/images/projects/restoration.webp",
-    imageAlt: "Classic vintage car with restored glossy paint in a workshop",
+    imageAlt: "Illustrative classic car in a workshop",
     intro:
-      "Refinishing and revival work for cherished and classic vehicles — bringing back the depth and character of a finish you're proud to show.",
-    benefitsHeading: "Bringing cherished vehicles back to life",
+      "Refinishing work for classic and older vehicles. We assess the condition, agree on the scope, and explain the expected result before work begins.",
+    benefitsHeading: "Restoration work, scoped to the vehicle",
     benefits: [
-      { t: "Finish revival", d: "Careful work to help restore depth and shine to aged paint." },
-      { t: "Detail-focused", d: "Attention to the details that make a classic feel special again." },
+      { t: "Paint-focused refinishing", d: "Careful work to improve clarity and gloss on aged paint." },
+      { t: "Documented scope", d: "We agree on the refinishing work before the project begins." },
       { t: "Custom scope", d: "Every restoration is scoped to the vehicle and your goals." },
       { t: "Preservation mindset", d: "We aim to protect and enhance what makes your vehicle unique." }
     ],
     process: [
       { t: "Discovery", d: "We review the vehicle, its history, and your restoration goals." },
       { t: "Scope & plan", d: "We outline a realistic plan and set clear expectations." },
-      { t: "Restoration work", d: "We perform the agreed refinishing and revival steps." },
+      { t: "Restoration work", d: "We perform the agreed refinishing steps." },
       { t: "Final reveal", d: "We review results together and recommend ongoing care." }
     ],
     faqs: [
-      { q: "What vehicles do you restore?", a: "We focus on refinishing and revival work for cherished and classic vehicles. Contact us with your project and we'll discuss whether it's a fit." },
+      { q: "What vehicles do you restore?", a: "We focus on refinishing work for classic and older vehicles. Contact us with your project and we'll discuss whether it's a fit." },
       { q: "How is a restoration scoped?", a: "Each project is unique. We'll assess the vehicle and outline a plan with clear expectations before starting." },
       { q: "Can you protect the finish afterward?", a: "Yes. We can recommend coatings or film to help protect the restored finish going forward." },
       { q: "How long does restoration take?", a: "Timelines vary widely by scope. We'll provide an estimate once we've reviewed the vehicle." }
@@ -463,7 +464,7 @@ export const SERVICES = [
     metaDesc:
       "Overspray removal and detailed undercarriage cleaning for vehicles in San Antonio, Boerne and the Texas Hill Country. Request a quote from Elite Auto Spa.",
     image: "/assets/images/projects/paint-correction.webp",
-    imageAlt: "Detailed cleaning work on a luxury vehicle surface under studio light",
+    imageAlt: "Illustrative vehicle surface-cleaning scene",
     intro:
       "Overspray removal and detailed undercarriage cleaning, both done at our San Antonio shop, for contamination and buildup that standard washes leave behind.",
     benefitsHeading: "Specialized cleanup, done carefully",

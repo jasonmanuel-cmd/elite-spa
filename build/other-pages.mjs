@@ -89,7 +89,8 @@ ${breadcrumb(trail)}
   <main id="main">
     <section class="page-hero page-hero--compact" aria-labelledby="loc-title">
       <div class="page-hero__media">
-        <img src="/assets/images/showroom-interior.webp" alt="Elite Auto Spa restyling studio interior" width="1024" height="1024" loading="eager" decoding="async" />
+        <img src="/assets/images/showroom-interior.webp" alt="Illustrative automotive studio interior" width="1024" height="1024" loading="eager" decoding="async" />
+        <p class="image-disclaimer">Illustrative image — not a photograph of the Elite Auto Spa shop.</p>
       </div>
       <div class="container">
         <div class="page-hero__inner">
@@ -206,14 +207,14 @@ export const locationPages = LOCATIONS.map(locationPage);
 
 /* -------------------------------- GALLERY ------------------------------- */
 const galleryItems = [
-  ["/assets/images/projects/ppf-detail.webp", "Paint protection film application on a glossy black hood", "Paint Protection Film"],
-  ["/assets/images/projects/ceramic-coating.webp", "Water beading on a ceramic-coated surface", "Ceramic Coating"],
-  ["/assets/images/projects/window-tint.webp", "Luxury sedan with freshly tinted windows", "Window Tint"],
-  ["/assets/images/projects/vinyl-wrap.webp", "Pickup truck wrapped in satin color-shift vinyl", "Vinyl Wrap"],
-  ["/assets/images/projects/mobile-detailing.webp", "Interior detailing of a luxury car", "Detailing"],
-  ["/assets/images/projects/paint-correction.webp", "Machine polishing during paint correction", "Paint Correction"],
-  ["/assets/images/projects/restoration.webp", "Restored classic car in a premium workshop", "Restoration"],
-  ["/assets/images/showroom-interior.webp", "Elite Auto Spa restyling studio interior", "The Showroom"]
+  ["/assets/images/projects/ppf-detail.webp", "Illustrative paint protection film application on a black hood", "Paint Protection Film"],
+  ["/assets/images/projects/ceramic-coating.webp", "Illustrative close-up of water beading on a coated surface", "Ceramic Coating"],
+  ["/assets/images/projects/window-tint.webp", "Illustrative dark sedan with tinted windows", "Window Tint"],
+  ["/assets/images/projects/vinyl-wrap.webp", "Illustrative pickup truck in color-shift vinyl", "Vinyl Wrap"],
+  ["/assets/images/projects/mobile-detailing.webp", "Illustrative interior detailing scene", "Detailing"],
+  ["/assets/images/projects/paint-correction.webp", "Illustrative machine-polishing scene", "Paint Correction"],
+  ["/assets/images/projects/restoration.webp", "Illustrative classic car in a workshop", "Restoration"],
+  ["/assets/images/showroom-interior.webp", "Illustrative automotive studio interior", "Shop setting"]
 ];
 
 function galleryPage() {
@@ -239,13 +240,13 @@ ${breadcrumb(trail)}
     <section class="section section--top" aria-labelledby="gallery-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Our Work</span>
-          <h1 id="gallery-title">Project gallery</h1>
-          <p class="lead">A selection of protection, wrap, and detailing work from our shop.</p>
+          <span class="eyebrow">Service imagery</span>
+          <h1 id="gallery-title">Service gallery</h1>
+          <p class="lead">Illustrative service imagery. These are not customer vehicles or documented Elite Auto Spa projects; approved project photos will replace them when available.</p>
         </div>
         <div class="gallery-grid">${cards}
         </div>
-        <dialog class="gallery-lightbox" data-gallery-dialog aria-label="Project photo viewer">
+        <dialog class="gallery-lightbox" data-gallery-dialog aria-label="Service image viewer">
           <div class="gallery-lightbox__frame">
             <button class="gallery-lightbox__close" type="button" data-gallery-close aria-label="Close photo viewer">&times;</button>
             <img class="gallery-lightbox__image" data-gallery-image alt="" />
@@ -258,13 +259,13 @@ ${breadcrumb(trail)}
         </dialog>
       </div>
     </section>
-${ctaBand("Like what you see? Let's talk about your vehicle.")}
+${ctaBand("Need help choosing a service? Let's talk.")}
   </main>
 `;
 
   return {
     out: "gallery.html",
-    title: "Project Gallery | Elite Auto Spa — San Antonio & Boerne, TX",
+    title: "Service Gallery | Elite Auto Spa — San Antonio & Boerne, TX",
     description:
       "Browse a selection of paint protection film, ceramic coating, window tint, wrap, detailing, and restoration work from Elite Auto Spa in San Antonio, TX.",
     canonical: "/gallery.html",
@@ -298,7 +299,8 @@ ${breadcrumb(trail)}
   <main id="main">
     <section class="page-hero page-hero--compact" aria-labelledby="about-title">
       <div class="page-hero__media">
-        <img src="/assets/images/showroom-interior.webp" alt="Interior of the Elite Auto Spa restyling studio" width="1024" height="1024" loading="eager" decoding="async" />
+        <img src="/assets/images/showroom-interior.webp" alt="Illustrative automotive studio interior" width="1024" height="1024" loading="eager" decoding="async" />
+        <p class="image-disclaimer">Illustrative image — not a photograph of the Elite Auto Spa shop.</p>
       </div>
       <div class="container">
         <div class="page-hero__inner">
@@ -331,7 +333,7 @@ ${values}
         </ul>
       </div>
     </section>
-${ctaBand("Come experience the difference")}
+${ctaBand("Questions about the shop? Let's talk.")}
   </main>
 `;
 

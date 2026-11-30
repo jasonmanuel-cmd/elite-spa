@@ -1,6 +1,6 @@
 /* ==========================================================================
    Elite Auto Spa — Global Stylesheet
-   Premium automotive restyling showroom UI
+    Automotive restyling website UI
    Pure CSS3. Mobile-first. Respects prefers-reduced-motion.
    --------------------------------------------------------------------------
    TABLE OF CONTENTS
@@ -2032,6 +2032,20 @@ p {
   inset: 0;
   z-index: 1;
   background: radial-gradient(900px 400px at 15% 120%, rgba(211, 47, 47, 0.18), transparent 60%);
+}
+.image-disclaimer {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: 1rem;
+  z-index: 2;
+  max-width: min(32rem, calc(100% - 2rem));
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(192, 192, 192, 0.35);
+  background: rgba(10, 10, 10, 0.82);
+  color: var(--text-soft);
+  font-size: 0.7rem;
+  line-height: 1.45;
 }
 .page-hero .container {
   position: relative;

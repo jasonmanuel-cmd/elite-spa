@@ -1,9 +1,9 @@
 # Elite Auto Spa — Automotive Restyling Website
 
-A fast, accessible, SEO-optimized **static website** for a premium automotive
-restyling studio (paint protection film, ceramic coatings, window tint, vinyl
-wraps, detailing, paint correction, and restoration) serving Boerne & Greater
-San Antonio, TX.
+A fast, accessible, SEO-optimized **static website** for an automotive
+restyling shop (paint protection film, ceramic coatings, window tint, vinyl
+wraps, detailing, paint correction, and restoration) serving Greater San
+Antonio, Boerne, and the Texas Hill Country.
 
 Built with **semantic HTML5, modern CSS3, and vanilla JavaScript** — no
 frameworks, no runtime dependencies, no build step required to view it.
@@ -39,7 +39,7 @@ Netlify, GitHub Pages, S3+CloudFront, etc.). Just serve the project root.
 ├── locations/                 # Local-SEO landing pages
 │   ├── boerne-tx.html
 │   └── san-antonio-tx.html
-├── gallery.html               # Filterable project gallery
+├── gallery.html               # Illustrative service gallery
 ├── about.html                 # Studio story + values
 ├── faq.html                   # FAQ with FAQPage schema
 ├── contact.html               # Contact + map + quote form
@@ -55,7 +55,7 @@ Netlify, GitHub Pages, S3+CloudFront, etc.). Just serve the project root.
 │   │   ├── future.js          # Scroll bar, headline reveal, badge tilt, live hours, counters, motes
 │   │   ├── quote-form.js      # Multi-step quote form + validation
 │   │   └── lazy-media.js      # IntersectionObserver lazy media
-│   ├── images/                # Generated premium imagery
+│   ├── images/                # Illustrative imagery (not completed client work)
 │   └── icons/favicon.svg
 │
 ├── build/                     # Static site generator (Node, zero deps)
@@ -162,15 +162,15 @@ rebuild. The phone number, address, and legal entity in `index.html` should be
 kept in sync manually.
 
 - **Elite Mobile Detail LLC, DBA Elite Auto Spa**
-- 108 Scheele Rd, Unit 3, Boerne, TX 78015
+- 4949 N Loop 1604 W, Suite 502, San Antonio, TX 78249
 - (830) 431-2088 · contact@eliteautospasa.com
 
 ---
 
 ## Notes
 
-- Imagery in `assets/images/` is AI-generated placeholder photography intended
-  to convey the premium showroom aesthetic. Replace with real project photos
-  before launch.
+- Imagery in `assets/images/` is illustrative placeholder photography, not
+  completed customer work or a photograph of the shop. Replace it with approved
+  project photos before presenting a project gallery.
 - Update the canonical `origin` in `build/partials.mjs` and the URLs in
   `robots.txt` / `sitemap.xml` if the production domain differs.
