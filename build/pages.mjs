@@ -199,7 +199,7 @@ export const SERVICES = [
     benefitsHeading: "What paint protection film helps with",
     benefits: [
       { t: "Impact resistance", d: "Helps guard high-strike zones like the hood, bumper, and mirrors from rock chips and debris." },
-      { t: "Self-healing options", d: "Many premium films are designed so light swirls diminish with heat from the sun or warm water." },
+      { t: "Self-healing options", d: "Some films are designed so light swirls diminish with heat from the sun or warm water." },
       { t: "Preserve the finish", d: "Helps protect original paint underneath, which many owners value at resale." },
       { t: "Gloss or satin", d: "Available in high-gloss or a satin finish to change the look while protecting." }
     ],
@@ -306,15 +306,15 @@ export const SERVICES = [
     h1: "Vinyl Wraps in San Antonio & Boerne",
     metaTitle: "Vinyl Wraps in San Antonio & Boerne, TX | Elite Auto Spa",
     metaDesc:
-      "Full color changes and custom accents with premium wrap films in San Antonio, Boerne and the Texas Hill Country. Request a wrap consultation from Elite Auto Spa.",
+      "Full color changes and custom accents with wrap films in San Antonio, Boerne and the Texas Hill Country. Request a wrap consultation from Elite Auto Spa.",
     image: "/assets/images/projects/vinyl-wrap.webp",
     imageAlt: "Modern pickup truck wrapped in satin color-shift vinyl in a studio",
     intro:
-      "Transform your vehicle with a full color change or custom accents using premium wrap films — a bold new look that can also help protect the paint underneath.",
+      "Change your vehicle's color or add custom accents with wrap films. Wraps can also help protect the paint underneath.",
     benefitsHeading: "What a vinyl wrap can do",
     benefits: [
       { t: "Full color change", d: "Reimagine your vehicle with gloss, satin, matte, or color-shift films." },
-      { t: "Custom accents", d: "Roof, mirrors, trim, and hood accents for a tailored look." },
+      { t: "Custom accents", d: "Roof, mirrors, trim, and hood accents to change specific areas." },
       { t: "Paint underneath", d: "A wrap can help shield factory paint from everyday wear." },
       { t: "Reversible style", d: "Change the look now and revisit later with proper removal." }
     ],
@@ -335,7 +335,7 @@ export const SERVICES = [
       { label: "Window Tint", href: "/services/window-tint.html" },
       { label: "Ceramic Coatings", href: "/services/ceramic-coatings.html" }
     ],
-    ctaHeading: "Ready to transform your look?"
+    ctaHeading: "Want to change the look of your vehicle?"
   },
   {
     path: "/services/mobile-detailing.html",
@@ -350,12 +350,12 @@ export const SERVICES = [
     imageAlt: "Technician steam-cleaning the interior of a luxury car",
     intro:
       "Thorough interior and exterior detailing at our San Antonio shop or at your home or office. Our mobile van brings its own water and power. Mobile detailing is free within 25 miles of our shop and $0.50 per mile beyond.",
-    benefitsHeading: "A detail done with showroom care",
+    benefitsHeading: "Mobile detailing at your home or office",
     benefits: [
       { t: "Interior refresh", d: "Careful cleaning of surfaces, carpets, and upholstery." },
       { t: "Exterior detail", d: "Wash, decontamination, and finishing for a clean, bright look." },
       { t: "Fully self-contained", d: "Our mobile van carries its own water and power." },
-      { t: "Tailored packages", d: "We'll recommend a package that fits your vehicle and goals." }
+      { t: "Service options", d: "We'll recommend a package that fits your vehicle and goals." }
     ],
     process: [
       { t: "Assessment", d: "We review the vehicle's condition and your priorities." },
@@ -393,7 +393,7 @@ export const SERVICES = [
       { t: "Swirl reduction", d: "Helps diminish fine swirl marks that dull the finish." },
       { t: "Restored clarity", d: "Brings back depth and reflection to tired paint." },
       { t: "Coating-ready", d: "Creates a clean base so a coating locks in a crisp finish." },
-      { t: "Tailored stages", d: "We match the number of stages to your paint's condition." }
+      { t: "Correction stages", d: "We match the number of stages to your paint's condition." }
     ],
     process: [
       { t: "Paint inspection", d: "We evaluate the finish to determine the right correction approach." },
@@ -424,7 +424,7 @@ export const SERVICES = [
     metaDesc:
       "Refinishing and revival work for cherished and classic vehicles in San Antonio, Boerne and the Texas Hill Country. Request a restoration consultation from Elite Auto Spa.",
     image: "/assets/images/projects/restoration.webp",
-    imageAlt: "Classic vintage car with restored glossy paint in a premium workshop",
+    imageAlt: "Classic vintage car with restored glossy paint in a workshop",
     intro:
       "Refinishing and revival work for cherished and classic vehicles — bringing back the depth and character of a finish you're proud to show.",
     benefitsHeading: "Bringing cherished vehicles back to life",

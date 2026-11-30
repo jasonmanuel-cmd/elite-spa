@@ -1,4 +1,4 @@
-# Elite Auto Spa — Premium Automotive Restyling Website
+# Elite Auto Spa — Automotive Restyling Website
 
 A fast, accessible, SEO-optimized **static website** for a premium automotive
 restyling studio (paint protection film, ceramic coatings, window tint, vinyl

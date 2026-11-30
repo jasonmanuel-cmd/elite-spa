@@ -113,6 +113,28 @@ test("homepage and service schemas establish their local entity and canonical se
   }
 });
 
+test("visitor-facing copy avoids generic luxury and AI-style phrasing", () => {
+  const bannedPhrases = [
+    /premium automotive restyling/i,
+    /showroom-level/i,
+    /\btailored\b/i,
+    /revitalize your ride/i,
+    /transform your (vehicle|look)/i,
+    /your vehicle deserves/i
+  ];
+
+  for (const path of pages) {
+    const dom = new JSDOM(read(path));
+    dom.window.document.querySelectorAll("script, style, noscript").forEach((node) => node.remove());
+    const text = dom.window.document.body.textContent;
+
+    for (const phrase of bannedPhrases) {
+      assert.doesNotMatch(text, phrase, `${path}: ${phrase}`);
+    }
+    dom.window.close();
+  }
+});
+
 test("service-area stats place San Antonio in a full-width location card above three metrics", () => {
   const dom = new JSDOM(read("index.html"));
   const location = dom.window.document.querySelector("#service-area .stats .stat--location");

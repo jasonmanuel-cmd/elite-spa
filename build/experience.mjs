@@ -46,11 +46,11 @@ export function cinematicSection({ id = "finish-experience" } = {}) {
         </div>
         <div class="container experience-film__content">
           <div class="experience-film__topline">
-            <span class="experience-kicker">The finishing touch</span>
+            <span class="experience-kicker">Window tint preview</span>
             <span class="experience-film__index" aria-hidden="true"><span data-film-index>01</span> / 03</span>
           </div>
-          <h2 id="${id}-title">Your vehicle.<br /><span>A new perspective.</span></h2>
-          <p class="experience-film__intro">Protection, finish, and a look that feels like you.</p>
+          <h2 id="${id}-title">Explore the look.<br /><span>Confirm the real options.</span></h2>
+          <p class="experience-film__intro">This visual is a starting point for a conversation about tint, finish, and coverage.</p>
           <div class="experience-film__bottom">
             <div>
               <div class="experience-film__chapters" aria-label="Experience chapters">

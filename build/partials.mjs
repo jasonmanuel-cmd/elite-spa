@@ -200,7 +200,7 @@ export const footer = `  <footer class="site-footer">
         <a class="brand brand--logo" href="/" aria-label="Elite Auto Spa home">
           ${logoWide("brand__logo")}
         </a>
-          <p>Premium automotive restyling &mdash; paint protection film, ceramic coatings, window tint, wraps, detailing, and restoration.</p>
+          <p>Automotive restyling &mdash; paint protection film, ceramic coatings, window tint, wraps, detailing, and restoration.</p>
           <div class="social-row">
             <a href="${SITE.instagram}" aria-label="Elite Auto Spa on Instagram" rel="noopener" target="_blank">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>

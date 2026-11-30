@@ -282,7 +282,7 @@ function aboutPage() {
     { label: "About", href: "/about.html" }
   ];
   const values = [
-    { t: "Finish-first", d: "We treat every vehicle like it belongs in a showroom, because to its owner, it does." },
+    { t: "Finish-first", d: "We focus on the small details that affect the final finish." },
     { t: "Straight talk", d: "Clear expectations, honest guidance, and no pressure — just the right service for your goals." },
     { t: "Careful craft", d: "Methodical prep and application because the details are what last." },
     { t: "Local roots", d: "Proud to serve Boerne and Greater San Antonio drivers and their vehicles." }
@@ -303,8 +303,8 @@ ${breadcrumb(trail)}
       <div class="container">
         <div class="page-hero__inner">
           <span class="eyebrow reveal">About Us</span>
-          <h1 id="about-title" class="reveal" data-delay="1">A showroom experience, not a car wash</h1>
-          <p class="lead reveal" data-delay="2">Elite Auto Spa is a premium automotive restyling shop in San Antonio, TX, serving Greater San Antonio, Boerne and the Hill Country with protection, restyling, detailing, and restoration.</p>
+          <h1 id="about-title" class="reveal" data-delay="1">A dedicated shop for vehicle care</h1>
+          <p class="lead reveal" data-delay="2">Elite Auto Spa is an automotive restyling shop in San Antonio, TX, serving Greater San Antonio, Boerne and the Hill Country with protection, restyling, detailing, and restoration.</p>
         </div>
       </div>
     </section>
@@ -313,8 +313,8 @@ ${breadcrumb(trail)}
       <div class="container narrow">
         <div class="prose reveal">
           <h2 id="about-story">Our approach</h2>
-          <p>We built Elite Auto Spa around a simple idea: your vehicle deserves careful, finish-focused work in a space designed for it. From paint protection film and ceramic coatings to window tint, wraps, detailing, correction, and restoration, every service is performed with showroom-level attention.</p>
-          <p>We're proud to serve Greater San Antonio, Boerne and the Hill Country, with mobile detailing that comes to your home or office. Whether you're protecting a new vehicle or reviving a cherished classic, we'll help you choose the right approach and set clear expectations along the way.</p>
+          <p>We work from a dedicated shop built for careful prep and finish work. Services include paint protection film, ceramic coatings, window tint, wraps, detailing, correction, and restoration.</p>
+          <p>We serve Greater San Antonio, Boerne and the Hill Country. Mobile detailing comes to your home or office; all other services are completed at our San Antonio shop.</p>
           <p class="disclaimer"><strong>Business details:</strong> Elite Auto Spa is the DBA of Elite Mobile Detail LLC.</p>
         </div>
       </div>
@@ -339,7 +339,7 @@ ${ctaBand("Come experience the difference")}
     out: "about.html",
     title: "About Elite Auto Spa | Restyling Shop in San Antonio, TX",
     description:
-      "Elite Auto Spa is a premium automotive restyling shop in San Antonio, TX serving Greater San Antonio, Boerne and the Hill Country with PPF, ceramic coatings, tint, wraps, detailing, and restoration.",
+      "Elite Auto Spa is an automotive restyling shop in San Antonio, TX serving Greater San Antonio, Boerne and the Hill Country with PPF, ceramic coatings, tint, wraps, detailing, and restoration.",
     canonical: "/about.html",
     jsonld: [
       { "@context": "https://schema.org", ...businessNode },

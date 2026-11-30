@@ -29,8 +29,8 @@ export function home(content = shop) {
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__media">${film("hero-film",poster,heroSources,true)}<span class="light-sweep" aria-hidden="true"></span></div>
       <div class="container"><div class="hero__inner">
-        <span class="eyebrow">Premium Automotive Restyling</span>
-        <h1 id="hero-title"><span class="text-gradient">Revitalize Your Ride.</span></h1>
+        <span class="eyebrow">San Antonio Automotive Restyling</span>
+        <h1 id="hero-title"><span class="text-gradient">Automotive Restyling in San Antonio, TX</span></h1>
         <p class="lead">Paint protection film, APEX ceramic coatings, NOVASHIELD window tint and detailing in San Antonio, Boerne and the Texas Hill Country.</p>
         <div class="btn-row">${quote}${call}</div>
         <p class="trust-line"><span>San Antonio shop</span><span>Boerne &amp; Hill Country</span></p>
@@ -50,7 +50,7 @@ export function home(content = shop) {
     </div></section>
     <section class="section" id="why" aria-labelledby="why-title"><div class="container split split--media-first">
       <div class="split__media showroom-window reveal">${film("detail-film","/assets/video/showroom-poster.webp",["/assets/video/showroom.webm","/assets/video/showroom.mp4"])}<div class="film-credit"><small>Showroom concept</small>${playControl("detail-film")}</div></div>
-      <div class="reveal"><span class="eyebrow">Why Elite Auto Spa</span><h2 id="why-title">A showroom experience, not a car wash</h2><p class="lead">Look closely at the panel edges, the clarity of the glass and the reflection in the paint. Tell us what you want to protect or change.</p><a class="btn btn--ghost" href="/about.html">About the shop</a></div>
+      <div class="reveal"><span class="eyebrow">Why Elite Auto Spa</span><h2 id="why-title">A dedicated shop for vehicle care</h2><p class="lead">Tell us what you want to protect or change. We’ll review the vehicle, scope the work, and explain the options.</p><a class="btn btn--ghost" href="/about.html">About the shop</a></div>
     </div></section>
     ${content.review ? `<section class="container testimonial shop-review"><span class="eyebrow">Customer review</span><blockquote>${esc(content.review.text)}</blockquote><cite>${esc(content.review.author)} · <a href="${esc(content.review.url)}">Google review</a></cite></section>` : ""}
     <section class="section" id="service-area" aria-labelledby="area-title"><div class="container"><div class="cta-band reveal"><span class="eyebrow">Service area</span><h2 id="area-title">San Antonio, Boerne &amp; the Texas Hill Country</h2>
