@@ -69,6 +69,14 @@
         "assets/css/styles.css",
         "assets/js/gallery-lightbox.js"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "decision": "Service-area stats use a full-width San Antonio location card above a single row of three supporting metrics.",
+      "files": [
+        "index.html",
+        "assets/css/styles.css"
+      ]
     }
   ],
   "evidence": [],

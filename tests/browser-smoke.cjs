@@ -81,6 +81,21 @@ const server = http.createServer((req, res) => {
     assert.ok(label.scrollWidth <= label.clientWidth, 'service-area label overflows: ' + JSON.stringify(label));
     assert.ok(label.height <= label.lineHeight * 1.2, 'service-area label wraps: ' + JSON.stringify(label));
   }
+  const serviceAreaLayout = await page.locator('#service-area .stats').evaluate(stats => {
+    const rect = node => {
+      const { top, left, width, height } = node.getBoundingClientRect();
+      return { top, left, width, height };
+    };
+    return {
+      stats: rect(stats),
+      location: rect(stats.querySelector('.stat--location')),
+      metrics: [...stats.querySelectorAll('.stat--metric')].map(rect)
+    };
+  });
+  assert.equal(serviceAreaLayout.metrics.length, 3);
+  assert.ok(serviceAreaLayout.location.width >= serviceAreaLayout.stats.width - 3, 'location card must span the stat grid');
+  assert.ok(serviceAreaLayout.metrics.every(metric => metric.top >= serviceAreaLayout.location.top + serviceAreaLayout.location.height), 'metrics must sit below the location card');
+  assert.ok(serviceAreaLayout.metrics.every(metric => Math.abs(metric.top - serviceAreaLayout.metrics[0].top) < 1), 'metrics must share one row');
   for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 812, height: 375 }, { width: 1440, height: 1000 }, { width: 2560, height: 1440 }]) {
     await page.setViewportSize(viewport);
     const dimensions = await page.evaluate(() => ({ viewport: innerWidth, page: document.documentElement.scrollWidth }));
@@ -93,6 +108,7 @@ const server = http.createServer((req, res) => {
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForFunction(() => !document.querySelector('[data-experience-film]').classList.contains('is-motion-enabled'));
   assert.equal(await page.locator('[data-experience-film]').evaluate(el => el.classList.contains('is-motion-enabled')), false);
   assert.equal(await page.locator('.experience-film__stage').evaluate(el => getComputedStyle(el).position), 'relative');
   await page.emulateMedia({ forcedColors: 'active' });

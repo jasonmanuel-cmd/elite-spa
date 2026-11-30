@@ -41,3 +41,8 @@ This project has no coverage script or coverage tool configured. The relevant un
 
 - RED: `node --test tests/brief.test.mjs` failed because “San Antonio” and “Mobile” used the large numeric-counter typography.
 - GREEN: converted these to compact, non-wrapping display values. `node --test tests/brief.test.mjs` passed 6 tests and `pnpm test:browser` verified neither label wraps or overflows at a 620px viewport.
+
+## Follow-up: service-area hierarchy
+
+- RED: `node --test tests/brief.test.mjs` failed because the location and supporting metrics shared one row.
+- GREEN: moved the San Antonio shop location into a full-width card above three supporting metrics. `pnpm test` passed 42 tests; `pnpm test:browser` verified the top card spans the grid and the three metrics share the row below.
