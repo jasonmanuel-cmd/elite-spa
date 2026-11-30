@@ -48,7 +48,7 @@ const server = http.createServer((req, res) => {
   // 2040 layer: brand marks, headline integrity, live status, counters, protocol, ticker, promo banner.
   const logo = await page.locator('.site-header .brand__logo').boundingBox();
   assert.ok(logo && logo.width > 80 && logo.height > 40, 'header logo must have real size: ' + JSON.stringify(logo));
-  assert.equal((await page.locator('#hero-title').innerText()).replace(/\s+/g, ' ').trim().toLowerCase(), 'revitalize your ride.');
+  assert.equal((await page.locator('#hero-title').innerText()).replace(/\s+/g, ' ').trim().toLowerCase(), 'automotive restyling in san antonio, tx');
   assert.ok(await page.locator('#hero-title .w').count() >= 3, 'headline words are split for the reveal');
   assert.match(await page.locator('[data-clock]').first().innerText(), /\d{1,2}:\d{2} (AM|PM) CT/);
   assert.equal(await page.locator('.ticker').getAttribute('aria-hidden'), 'true');
@@ -134,7 +134,7 @@ const server = http.createServer((req, res) => {
   await fallback.goto(base);
   // Without JS the headline, hero actions and content must be fully visible.
   assert.equal(await fallback.locator('#hero-title').isVisible(), true);
-  assert.equal((await fallback.locator('#hero-title').innerText()).trim().toLowerCase(), 'revitalize your ride.');
+  assert.equal((await fallback.locator('#hero-title').innerText()).trim().toLowerCase(), 'automotive restyling in san antonio, tx');
   assert.equal(await fallback.locator('.hero--future [data-open-quote]').isVisible(), true);
   assert.equal(postAttempts, 0);
   assert.deepEqual(errors, []);

@@ -443,6 +443,14 @@ export const businessNode = {
   telephone: "+1-830-431-2088",
   email: SITE.email,
   image: SITE.ogImage,
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${SITE.lat},${SITE.lng}`,
+  sameAs: [SITE.instagram, SITE.facebook],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+1-830-431-2088",
+    email: SITE.email,
+    contactType: "customer service"
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: SITE.street,

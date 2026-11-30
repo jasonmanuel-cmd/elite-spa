@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
 import { modal } from "../build/partials.mjs";
 
@@ -78,6 +78,39 @@ test("preview-only search exclusion does not noindex the canonical production do
 test("the homepage makes no unsupported price or savings claims", () => {
   const html = read("index.html");
   assert.doesNotMatch(html, /\$1,795|\$695|no one can beat.*price|free wax/i);
+});
+
+test("AI search crawlers and agents can discover the canonical site", () => {
+  const robots = read("robots.txt");
+
+  for (const crawler of ["OAI-SearchBot", "PerplexityBot", "Codex-SearchBot", "Googlebot", "Bingbot", "Applebot"]) {
+    assert.match(robots, new RegExp(`User-agent: ${crawler}\\r?\\nAllow: /`), crawler);
+  }
+
+  assert.ok(existsSync(new URL("llms.txt", root)));
+  const llms = read("llms.txt");
+  assert.match(llms, /https:\/\/www\.eliteautospatx\.com\//);
+  assert.match(llms, /4949 N Loop 1604 W, Suite 502/);
+  assert.match(llms, /Paint Protection Film/);
+  assert.match(llms, /Mobile detailing is the only service offered at a customer/);
+});
+
+test("homepage and service schemas establish their local entity and canonical service pages", () => {
+  const home = new JSDOM(read("index.html"));
+  assert.match(home.window.document.querySelector("h1")?.textContent ?? "", /Automotive Restyling in San Antonio/);
+  home.window.close();
+
+  for (const path of pages.filter((page) => page.startsWith("services/"))) {
+    const dom = new JSDOM(read(path));
+    const schemas = [...dom.window.document.querySelectorAll('script[type="application/ld+json"]')]
+      .map((node) => JSON.parse(node.textContent));
+    const service = schemas.find((node) => node["@type"] === "Service");
+
+    assert.ok(service, path);
+    assert.equal(service.provider?.["@id"], "https://www.eliteautospatx.com/#business", path);
+    assert.equal(service.url, `https://www.eliteautospatx.com/${path}`, path);
+    dom.window.close();
+  }
 });
 
 test("service-area stats place San Antonio in a full-width location card above three metrics", () => {

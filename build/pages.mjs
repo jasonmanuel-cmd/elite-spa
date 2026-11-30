@@ -68,8 +68,11 @@ function servicePage(s) {
     {
       "@context": "https://schema.org",
       "@type": "Service",
+      "@id": SITE.origin + s.path + "#service",
       name: s.h1,
       serviceType: s.short,
+      url: SITE.origin + s.path,
+      image: SITE.origin + s.image,
       provider: businessNode,
       areaServed: [
         { "@type": "City", name: "San Antonio" },
