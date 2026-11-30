@@ -44,14 +44,18 @@
   var steps = Array.prototype.slice.call(
     form.querySelectorAll("[data-step]")
   );
+  // The progress rail and step label live in the modal chrome, OUTSIDE the
+  // <form>. Scope them to the dialog (falling back to the form for any
+  // inline instance) so the step indicator actually advances.
+  var scope = form.closest("[data-quote-modal]") || form;
   var progressItems = Array.prototype.slice.call(
-    form.querySelectorAll("[data-progress] li")
+    scope.querySelectorAll("[data-progress] li")
   );
   var btnNext = form.querySelector("[data-next]");
   var btnPrev = form.querySelector("[data-prev]");
   var btnSubmit = form.querySelector("[data-submit]");
   var statusEl = form.querySelector("[data-form-status]");
-  var stepLabel = form.querySelector("[data-step-label]");
+  var stepLabel = scope.querySelector("[data-step-label]");
   var honeypot = form.querySelector("[data-honeypot]");
 
   var current = 0;
@@ -278,11 +282,7 @@
     Promise.race([request, deadline])
       .then(function () {
         submissionLocked = true;
-        announce(
-          "Thank you. Your quote request has been received. We'll reach out during business hours.",
-          "success"
-        );
-        // Retain the submitted details and acknowledgement until the page is left.
+        window.location.assign("/thank-you.html");
       })
       .catch(function (error) {
         submissionLocked = !error.safeToRetry;

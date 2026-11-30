@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.eliteautospasa.com/sitemap.xml
+Sitemap: https://www.eliteautospatx.com/sitemap.xml

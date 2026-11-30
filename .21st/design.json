@@ -60,6 +60,15 @@
         "assets/css/styles.css",
         "assets/js/main.js"
       ]
+    },
+    {
+      "date": "2026-11-29",
+      "decision": "Use a keyboard-accessible gallery lightbox inspired by 21st.dev gallery patterns, adapted to the existing static site and brand tokens.",
+      "files": [
+        "build/other-pages.mjs",
+        "assets/css/styles.css",
+        "assets/js/gallery-lightbox.js"
+      ]
     }
   ],
   "evidence": [],

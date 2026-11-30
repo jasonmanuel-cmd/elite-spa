@@ -21,6 +21,7 @@ import {
   aboutPageObj,
   faqPageObj,
   contactPageObj,
+  thankYouPageObj,
   privacyPageObj,
   smsPageObj
 } from "./other-pages.mjs";
@@ -38,6 +39,7 @@ const pages = [
   aboutPageObj,
   faqPageObj,
   contactPageObj,
+  thankYouPageObj,
   privacyPageObj,
   smsPageObj,
   componentsPageObj

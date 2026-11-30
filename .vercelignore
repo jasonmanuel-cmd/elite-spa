@@ -1,4 +1,5 @@
 source-images
+dist/
 
 # Development-only experience artifacts
 review/

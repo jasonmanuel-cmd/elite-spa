@@ -70,4 +70,34 @@ const server = http.createServer((req, res) => {
     console.log(`PASS quote flow ${viewport.width}x${viewport.height}: native navigation, fake rejection/retry, close/reopen, duplicate events, timeout, retained data, late reply.`);
   }
   assert.equal(serverPosts, 0);
+  // A provider-confirmed request has a distinct completion state: it takes the
+  // customer to a confirmation page. Rejections and ambiguous delivery above
+  // deliberately stay in the modal with their data intact.
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  await context.route('**/*', route => {
+    const url = route.request().url();
+    if (url.endsWith('/api/quote')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+    }
+    return url.startsWith(base + '/') && route.request().method() === 'GET' ? route.continue() : route.abort();
+  });
+  const page = await context.newPage();
+  await page.goto(base);
+  await page.locator('[data-open-quote]:visible').first().click();
+  await page.locator('[name=service][value="Window Tint"]').check();
+  await page.locator('[data-next]').click();
+  await page.locator('[name=vehicle_year]').fill('2024');
+  await page.locator('[data-next]').click();
+  await page.locator('[name=name]').fill('Confirmed Customer');
+  await page.locator('[name=phone]').fill('2025550100');
+  await page.locator('[name=email]').fill('confirmed@example.invalid');
+  await page.locator('[data-next]').click();
+  await page.locator('[name=sms_consent]').check();
+  await Promise.all([
+    page.waitForURL(base + '/thank-you.html', { timeout: 1000 }),
+    page.locator('[data-submit]').click()
+  ]);
+  assert.match(await page.locator('main').innerText(), /thank you/i);
+  await context.close();
+  console.log('PASS confirmed quote redirects to the thank-you page.');
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => { if (browser) await browser.close(); server.close(); });

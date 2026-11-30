@@ -1,6 +1,7 @@
 /* ==========================================================================
    Elite Auto Spa — location, gallery, about, FAQ, contact, legal pages
    ========================================================================== */
+import { readFileSync } from "node:fs";
 import { SITE, breadcrumb, breadcrumbLd, businessNode } from "./partials.mjs";
 
 const check = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
@@ -13,7 +14,7 @@ const ctaBand = (heading) => `
           <span class="eyebrow" style="justify-content:center">Get Started</span>
           <h2 id="page-cta-title">${heading}</h2>
           <div class="btn-row">
-            <button class="btn btn--primary" type="button" data-open-quote>Start Your Quote</button>
+            <a class="btn btn--primary" data-open-quote href="/contact.html">Start Your Quote</a>
             <a class="btn btn--ghost" href="tel:${SITE.phoneHref}">Call ${SITE.phone}</a>
           </div>
         </div>
@@ -86,7 +87,7 @@ ${breadcrumb(trail)}
           <h1 id="loc-title" class="reveal" data-delay="1">${loc.h1}</h1>
           <p class="lead reveal" data-delay="2">${loc.intro}</p>
           <div class="btn-row reveal" data-delay="3">
-            <button class="btn btn--primary" type="button" data-open-quote>Get a Quote</button>
+            <a class="btn btn--primary" data-open-quote href="/contact.html">Get a Quote</a>
             <a class="btn btn--ghost" href="tel:${SITE.phoneHref}">Call ${SITE.phone}</a>
           </div>
         </div>
@@ -213,7 +214,9 @@ function galleryPage() {
     .map(
       ([src, alt, cap], i) => `
           <figure class="gallery-item reveal" data-delay="${i % 4}">
-            <img data-src="${src}" alt="${alt}" width="1024" height="1024" loading="lazy" decoding="async" class="lazy-img" />
+            <a class="gallery-item__link" href="${src}" data-gallery-open aria-label="View ${cap} photo">
+              <img data-src="${src}" alt="${alt}" width="1024" height="1024" loading="lazy" decoding="async" class="lazy-img" />
+            </a>
             <figcaption>${cap}</figcaption>
           </figure>`
     )
@@ -231,6 +234,17 @@ ${breadcrumb(trail)}
         </div>
         <div class="gallery-grid">${cards}
         </div>
+        <dialog class="gallery-lightbox" data-gallery-dialog aria-label="Project photo viewer">
+          <div class="gallery-lightbox__frame">
+            <button class="gallery-lightbox__close" type="button" data-gallery-close aria-label="Close photo viewer">&times;</button>
+            <img class="gallery-lightbox__image" data-gallery-image alt="" />
+            <div class="gallery-lightbox__footer">
+              <button type="button" data-gallery-prev aria-label="Previous photo">&#8592; Previous</button>
+              <p data-gallery-caption></p>
+              <button type="button" data-gallery-next aria-label="Next photo">Next &#8594;</button>
+            </div>
+          </div>
+        </dialog>
       </div>
     </section>
 ${ctaBand("Like what you see? Let's talk about your vehicle.")}
@@ -243,6 +257,7 @@ ${ctaBand("Like what you see? Let's talk about your vehicle.")}
     description:
       "Browse a selection of paint protection film, ceramic coating, window tint, wrap, detailing, and restoration work from Elite Auto Spa in Boerne, TX.",
     canonical: "/gallery.html",
+    extraScripts: ["/assets/js/gallery-lightbox.js"],
     jsonld: [breadcrumbLd(trail)],
     main
   };
@@ -325,7 +340,7 @@ ${ctaBand("Come experience the difference")}
 export const aboutPageObj = aboutPage();
 
 /* ---------------------------------- FAQ --------------------------------- */
-const FAQS = [
+export const FAQS = [
   { q: "What is paint protection film and is it worth it in Texas?", a: "Paint protection film (PPF) is a clear, durable urethane film applied over your vehicle's paint to help guard against rock chips, road debris, and minor abrasions. In Texas, where highway driving and sun exposure are common, many owners choose PPF on high-impact areas such as the hood, bumper, and mirrors to help preserve the finish." },
   { q: "How long do ceramic coatings last?", a: "Longevity depends on the specific product, the number of layers, how the vehicle is used, and how it is maintained. Manufacturers publish a range of durability estimates. We recommend confirming the expected lifespan of the specific coating we apply, along with the maintenance required to support it." },
   { q: "What is the difference between ceramic coating and PPF?", a: "Ceramic coating is a liquid polymer that cures to a hard, hydrophobic layer that makes cleaning easier and adds gloss, but it is not designed to stop rock chips. Paint protection film is a thicker physical film built to absorb impact from debris. Many owners combine both: PPF on impact zones and ceramic coating over the rest." },
@@ -434,7 +449,8 @@ ${breadcrumb(trail)}
           <div class="contact-card contact-card--cta reveal" data-delay="1">
             <h2>Request a quote</h2>
             <p>The fastest way to get started is our quick multi-step quote form. Tell us about your vehicle and the service you're interested in.</p>
-            <button class="btn btn--primary btn--block" type="button" data-open-quote>Open the Quote Form</button>
+            <a class="btn btn--primary btn--block" data-open-quote href="mailto:${SITE.email}?subject=Quote%20request">Open the Quote Form</a>
+            <noscript><p class="hint" style="margin-top:1rem">With JavaScript off, email <a href="mailto:${SITE.email}">${SITE.email}</a> or call ${SITE.phone} and we&rsquo;ll take the details over the phone.</p></noscript>
             <p class="hint" style="margin-top:1rem">Prefer to talk? Call ${SITE.phone} during business hours and we'll help right away.</p>
 
             <div class="map-embed">
@@ -465,102 +481,75 @@ ${breadcrumb(trail)}
 }
 export const contactPageObj = contactPage();
 
-/* --------------------------------- LEGAL -------------------------------- */
-const LEGAL_UPDATED = "October 23, 2026";
-
-function legalPage({ out, title, description, canonical, heading, body }) {
+/* ------------------------------ THANK YOU ------------------------------ */
+function thankYouPage() {
   const trail = [
     { label: "Home", href: "/" },
-    { label: heading, href: canonical }
+    { label: "Thank you", href: "/thank-you.html" }
   ];
   const main = `
 ${breadcrumb(trail)}
   <main id="main">
-    <section class="section section--top" aria-labelledby="legal-title">
+    <section class="section section--top" aria-labelledby="thanks-title">
       <div class="container narrow">
-        <div class="prose reveal">
-          <h1 id="legal-title">${heading}</h1>
-          <p><em>Last updated: ${LEGAL_UPDATED}</em></p>
-          ${body}
+        <div class="cta-band reveal is-visible">
+          <span class="eyebrow">Request received</span>
+          <h1 id="thanks-title">Thank you for contacting Elite Auto Spa.</h1>
+          <p class="lead">Your quote request is with our team. We&rsquo;ll follow up during business hours.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/">Return home</a>
+            <a class="btn btn--ghost" href="tel:${SITE.phoneHref}">Call ${SITE.phone}</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 `;
-  return { out, title, description, canonical, jsonld: [breadcrumbLd(trail)], main };
+  return {
+    out: "thank-you.html",
+    title: "Thank You | Elite Auto Spa",
+    description: "Your Elite Auto Spa quote request has been received.",
+    canonical: "/thank-you.html",
+    robots: "noindex, nofollow",
+    noindex: true,
+    jsonld: [breadcrumbLd(trail)],
+    main
+  };
+}
+export const thankYouPageObj = thankYouPage();
+
+/* --------------------------------- LEGAL -------------------------------- */
+const escapeHtml = (value) => String(value)
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;");
+
+function legalPage({ out, title, description, canonical, sourceFile }) {
+  const legalText = readFileSync(new URL(`../legal/${sourceFile}`, import.meta.url), "utf8");
+  const main = `
+  <main id="main">
+    <section class="section section--top">
+      <div class="container narrow">
+        <div class="legal-document">${escapeHtml(legalText)}</div>
+      </div>
+    </section>
+  </main>
+`;
+  return { out, title, description, canonical, jsonld: [], main };
 }
 
 export const privacyPageObj = legalPage({
   out: "privacy-policy.html",
   title: "Privacy Policy | Elite Auto Spa",
-  description:
-    "How Elite Auto Spa (Elite Mobile Detail LLC) collects, uses, and protects information submitted through this website.",
+  description: "Privacy Policy for Elite Auto Spa.",
   canonical: "/privacy-policy.html",
-  heading: "Privacy Policy",
-  body: `
-          <p>Elite Auto Spa (“we,” “us,” or “our”) is a trade name of Elite Mobile Detail LLC, 108 Scheele Rd, Unit 3, Boerne, TX 78015. This policy explains what information we collect through eliteautospasa.com, how we use it, and the choices you have.</p>
-
-          <h2>Information we collect</h2>
-          <p><strong>Information you give us.</strong> When you submit our quote form we collect the service you are interested in; your vehicle's year, make, model, and type; any project details you write; your name, phone number, and email address; your preferred contact method and timeframe; and whether you agreed to receive text messages.</p>
-          <p><strong>Information collected automatically.</strong> Our hosting provider keeps standard server logs (such as IP address, browser type, and pages requested) for security and reliability. We do not currently run advertising or analytics trackers on this site.</p>
-
-          <h2>How we use information</h2>
-          <ul>
-            <li>To respond to your request and prepare a quote.</li>
-            <li>To schedule and carry out services, and to send appointment updates.</li>
-            <li>To protect the site against spam and abuse.</li>
-            <li>To meet legal and accounting obligations.</li>
-          </ul>
-          <p>We do not sell your personal information, and we do not share it with third parties for their own marketing.</p>
-
-          <h2>Who handles your information</h2>
-          <p>We use service providers who process information only on our behalf: Vercel (website hosting), and Resend (delivery of quote-request emails to us). The contact page embeds a Google Map and the site loads fonts from Google Fonts, so Google may receive your IP address when those load. We may also disclose information if required by law.</p>
-
-          <h2>Text messaging</h2>
-          <p>If you check the text-message consent box, we use your mobile number to send appointment updates and service-related messages. Your mobile number and SMS consent are never shared with third parties or affiliates for marketing or promotional purposes. See our <a href="/sms-terms.html">SMS Terms</a> for how to opt out.</p>
-
-          <h2>Retention and security</h2>
-          <p>We keep quote requests and customer records for as long as needed to provide services, resolve disputes, and meet legal obligations, then delete or anonymize them. We use reasonable safeguards, including encrypted (HTTPS) transmission, but no method of transmission or storage is completely secure.</p>
-
-          <h2>Your choices</h2>
-          <p>You may ask us to access, correct, or delete the information you submitted, and you may opt out of text messages at any time by replying STOP. Texas and other state laws may give you additional rights; contact us and we will respond as the law requires.</p>
-
-          <h2>Children</h2>
-          <p>This site is not directed to children under 13, and we do not knowingly collect their information.</p>
-
-          <h2>Changes</h2>
-          <p>We may update this policy and will change the date above when we do.</p>
-
-          <h2>Contact</h2>
-          <p>Questions or requests? Email <a href="mailto:contact@eliteautospasa.com">contact@eliteautospasa.com</a> or call <a href="tel:+18304312088">(830) 431-2088</a>.</p>`
+  sourceFile: "privacy-policy.txt"
 });
 
 export const smsPageObj = legalPage({
   out: "sms-terms.html",
   title: "SMS Terms & Conditions | Elite Auto Spa",
-  description:
-    "SMS Terms & Conditions for Elite Auto Spa (Elite Mobile Detail LLC): what texts we send, how to opt out, and message rates.",
+  description: "SMS Terms & Conditions for Elite Auto Spa.",
   canonical: "/sms-terms.html",
-  heading: "SMS Terms & Conditions",
-  body: `
-          <h2>Program description</h2>
-          <p>Elite Auto Spa, a trade name of Elite Mobile Detail LLC, sends text messages to customers who opt in through our quote form. Messages are limited to appointment confirmations and reminders, scheduling changes, quote follow-ups you requested, and other service-related updates about your vehicle. We do not send promotional marketing texts under this program.</p>
-
-          <h2>How you opt in</h2>
-          <p>You opt in by checking the text-message consent box on our quote form and submitting your mobile number. You can also opt in by texting us first.</p>
-
-          <h2>Consent</h2>
-          <p>Consent to receive text messages is not a condition of any purchase or service. Message frequency varies based on your appointments and requests.</p>
-
-          <h2>Message and data rates</h2>
-          <p>Message and data rates may apply, depending on your mobile carrier and plan.</p>
-
-          <h2>Opt out and help</h2>
-          <p>Reply <strong>STOP</strong> at any time to stop receiving messages; you will receive one confirmation text and no further messages. Reply <strong>HELP</strong> for help, or contact us at <a href="tel:+18304312088">(830) 431-2088</a> or <a href="mailto:contact@eliteautospasa.com">contact@eliteautospasa.com</a>.</p>
-
-          <h2>Carriers</h2>
-          <p>Carriers are not liable for delayed or undelivered messages.</p>
-
-          <h2>Privacy</h2>
-          <p>We handle your information as described in our <a href="/privacy-policy.html">Privacy Policy</a>. Your mobile number and SMS consent are not shared with third parties or affiliates for marketing or promotional purposes.</p>`
+  sourceFile: "sms-terms.txt"
 });

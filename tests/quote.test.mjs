@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { JSDOM } from 'jsdom';
+import { JSDOM, VirtualConsole } from 'jsdom';
 import { modal } from '../build/partials.mjs';
 
 const client = readFileSync(new URL('../assets/js/quote-form.js', import.meta.url), 'utf8');
@@ -15,7 +15,11 @@ function clock() {
     fire(ms) { for (const [key, task] of tasks) if (task.ms === ms) { tasks.delete(key); task.fn(); } }, tasks };
 }
 function page(fetch) {
-  const dom = new JSDOM(modal(), { runScripts: 'outside-only', url: 'http://localhost/' });
+  // Navigation is browser-tested in quote-browser.cjs. JSDOM deliberately
+  // lacks full page navigation, so silence only that runtime limitation here.
+  const virtualConsole = new VirtualConsole();
+  virtualConsole.on('jsdomError', () => {});
+  const dom = new JSDOM(modal(), { runScripts: 'outside-only', url: 'http://localhost/', virtualConsole });
   const w = dom.window, time = clock(); Object.assign(w, { fetch, setTimeout: time.setTimeout, clearTimeout: time.clearTimeout });
   w.eval(client);
   const form = w.document.querySelector('form');
@@ -34,14 +38,14 @@ for (const [name, response] of [
   assert.equal(p.form.elements.email.value, 'quote@example.invalid');
   assert.match(p.status.textContent, /couldn't confirm/i); assert.equal(p.button.disabled, true); p.dom.window.close();
 });
-test('pending close/reopen and repeated events send once; confirmed success remains visible', async () => {
+test('pending close/reopen and repeated events send once; confirmed success locks the request', async () => {
   const reply = deferred(); let calls = 0;
   const p = page(() => { calls++; return reply.promise; }); p.submit(); p.submit();
   const modal = p.w.document.querySelector('[data-quote-modal]'); modal.setAttribute('aria-hidden', 'true'); modal.setAttribute('aria-hidden', 'false'); p.submit();
   await tick();
   assert.equal(calls, 1); assert.equal(p.form.elements.email.disabled, true);
   reply.resolve({ ok: true, json: async () => ({ ok: true }) }); await tick();
-  assert.match(p.status.textContent, /has been received/); assert.equal(p.status.closest('[data-step]'), null);
+  assert.equal(p.status.hidden, true); assert.equal(p.status.closest('[data-step]'), null);
   p.submit(); assert.equal(calls, 1); assert.equal(p.time.tasks.size, 0); p.dom.window.close();
 });
 test('client timeout covers stalled body; late success cannot clear data or change status', async () => {

@@ -16,7 +16,7 @@ const ctaBand = (heading) => `
           <span class="eyebrow" style="justify-content:center">Get Started</span>
           <h2 id="page-cta-title">${heading}</h2>
           <div class="btn-row">
-            <button class="btn btn--primary" type="button" data-open-quote>Start Your Quote</button>
+            <a class="btn btn--primary" data-open-quote href="/contact.html">Start Your Quote</a>
             <a class="btn btn--ghost" href="tel:${SITE.phoneHref}">Call ${SITE.phone}</a>
           </div>
         </div>
@@ -102,7 +102,7 @@ ${breadcrumb(trail)}
           <h1 id="svc-title" class="reveal" data-delay="1">${s.h1}</h1>
           <p class="lead reveal" data-delay="2">${s.intro}</p>
           <div class="btn-row reveal" data-delay="3">
-            <button class="btn btn--primary" type="button" data-open-quote>Get a Quote</button>
+            <a class="btn btn--primary" data-open-quote href="/contact.html">Get a Quote</a>
             <a class="btn btn--ghost" href="tel:${SITE.phoneHref}">Call ${SITE.phone}</a>
           </div>
         </div>
@@ -173,7 +173,7 @@ ${ctaBand(s.ctaHeading)}
   };
 }
 
-const SERVICES = [
+export const SERVICES = [
   {
     path: "/services/paint-protection-film.html",
     short: "Paint Protection Film",

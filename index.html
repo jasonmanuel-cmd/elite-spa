@@ -8,7 +8,7 @@
   <!-- Primary SEO -->
   <title>Elite Auto Spa | PPF, Ceramic Coatings &amp; Window Tint in Boerne, TX</title>
   <meta name="description" content="Elite Auto Spa is a premium automotive restyling showroom in Boerne, TX serving Greater San Antonio. Paint protection film, ceramic coatings, window tint, wraps, detailing, and restoration." />
-  <link rel="canonical" href="https://www.eliteautospasa.com/" />
+  <link rel="canonical" href="https://www.eliteautospatx.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
 
   <!-- Open Graph -->
@@ -16,8 +16,8 @@
   <meta property="og:site_name" content="Elite Auto Spa" />
   <meta property="og:title" content="Elite Auto Spa | Premium Automotive Restyling in Boerne &amp; San Antonio" />
   <meta property="og:description" content="Paint protection film, ceramic coatings, window tint, wraps, detailing, and restoration in Boerne and Greater San Antonio, Texas." />
-  <meta property="og:url" content="https://www.eliteautospasa.com/" />
-  <meta property="og:image" content="https://www.eliteautospasa.com/assets/images/og-default.png" />
+  <meta property="og:url" content="https://www.eliteautospatx.com/" />
+  <meta property="og:image" content="https://www.eliteautospatx.com/assets/images/og-default.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Elite Auto Spa | Premium Automotive Restyling in Boerne &amp; San Antonio" />
   <meta name="twitter:description" content="PPF, ceramic coatings, window tint, wraps, detailing, and restoration in Boerne &amp; Greater San Antonio, TX." />
-  <meta name="twitter:image" content="https://www.eliteautospasa.com/assets/images/og-default.png" />
+  <meta name="twitter:image" content="https://www.eliteautospatx.com/assets/images/og-default.png" />
 
   <!-- Icons / manifest -->
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
@@ -42,6 +42,29 @@
   <link rel="stylesheet" href="/assets/css/experience.css" />
   <link rel="stylesheet" href="/assets/css/future.css" />
 
+  <!-- No-JS safety: .reveal hides content until JS runs, and the mobile drawer
+       cannot open without JS. Without scripts the page must still be readable
+       and navigable. -->
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+      @media (max-width: 979px) {
+        .nav-toggle { display: none !important; }
+        .mobile-nav {
+          position: static;
+          inset: auto;
+          z-index: auto;
+          transform: none;
+          visibility: visible;
+          overflow: visible;
+          transition: none;
+          padding: 0.5rem clamp(1.15rem, 4vw, 2.5rem) 1.25rem;
+          border-bottom: 1px solid var(--border);
+        }
+      }
+    </style>
+  </noscript>
+
   <!-- Scripts (deferred, non render-blocking) -->
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/experience.js" defer></script>
@@ -49,26 +72,20 @@
   <script src="/assets/js/lazy-media.js" defer></script>
   <script src="/assets/js/future.js" defer></script>
 
-  <!-- Vercel Speed Insights -->
-  <script type="module">
-    import { injectSpeedInsights } from 'https://cdn.jsdelivr.net/npm/@vercel/speed-insights@1/dist/index.mjs';
-    injectSpeedInsights();
-  </script>
-
   <!-- ============================ JSON-LD ============================ -->
   <!-- LocalBusiness / AutoRepair -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": ["AutoRepair", "LocalBusiness"],
-    "@id": "https://www.eliteautospasa.com/#business",
+    "@id": "https://www.eliteautospatx.com/#business",
     "name": "Elite Auto Spa",
     "legalName": "Elite Mobile Detail LLC",
     "alternateName": "Elite Mobile Detail LLC, DBA Elite Auto Spa",
-    "url": "https://www.eliteautospasa.com/",
+    "url": "https://www.eliteautospatx.com/",
     "telephone": "+1-830-431-2088",
     "email": "contact@eliteautospasa.com",
-    "image": "https://www.eliteautospasa.com/assets/images/og-default.png",
+    "image": "https://www.eliteautospatx.com/assets/images/og-default.png",
     "priceRange": "$$$",
     "address": {
       "@type": "PostalAddress",
@@ -122,10 +139,10 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://www.eliteautospasa.com/#website",
-    "url": "https://www.eliteautospasa.com/",
+    "@id": "https://www.eliteautospatx.com/#website",
+    "url": "https://www.eliteautospatx.com/",
     "name": "Elite Auto Spa",
-    "publisher": { "@id": "https://www.eliteautospasa.com/#business" }
+    "publisher": { "@id": "https://www.eliteautospatx.com/#business" }
   }
   </script>
 
@@ -134,11 +151,11 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": "https://www.eliteautospasa.com/#webpage",
-    "url": "https://www.eliteautospasa.com/",
+    "@id": "https://www.eliteautospatx.com/#webpage",
+    "url": "https://www.eliteautospatx.com/",
     "name": "Elite Auto Spa | PPF, Ceramic Coatings & Window Tint in Boerne, TX",
-    "isPartOf": { "@id": "https://www.eliteautospasa.com/#website" },
-    "about": { "@id": "https://www.eliteautospasa.com/#business" }
+    "isPartOf": { "@id": "https://www.eliteautospatx.com/#website" },
+    "about": { "@id": "https://www.eliteautospatx.com/#business" }
   }
   </script>
 
@@ -211,69 +228,11 @@
 
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="eas-chrome" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/><stop offset=".38" stop-color="#a9a9a9"/>
-      <stop offset=".52" stop-color="#f1f1f1"/><stop offset="1" stop-color="#6d6d6d"/>
-    </linearGradient>
-    <linearGradient id="eas-chrome-h" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7c7c7c"/>
-    </linearGradient>
-    <linearGradient id="eas-red" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ff6b6b"/><stop offset=".5" stop-color="#d32f2f"/><stop offset="1" stop-color="#7a1010"/>
-    </linearGradient>
-    <filter id="eas-drop" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".85"/></filter>
-
-    <g id="eas-letters" fill="url(#eas-chrome)" stroke="#050505" stroke-width="1.2" stroke-linejoin="round">
-      <path d="M222 150H284V168H244V188H278V205H244V228H286V246H222Z"/>
-      <path fill-rule="evenodd" d="M296 246 322 150H348L374 246H350L346 226H324L320 246ZM326 208H344L335 178Z"/>
-      <path d="M386 150H446V168H406V188H446V246H384V228H424V206H386Z"/>
-    </g>
-    <path id="eas-arc-top" d="M65 300a235 235 0 0 1 470 0"/>
-    <path id="eas-arc-bottom" d="M35 300a265 265 0 0 0 530 0"/>
-  </defs>
-
-  <symbol id="eas-logo" viewBox="0 0 640 360">
-    <circle cx="320" cy="190" r="150" fill="#060606" stroke="url(#eas-chrome)" stroke-width="16"/>
-    <circle cx="320" cy="190" r="128" fill="none" stroke="#d32f2f" stroke-width="3"/>
-    <g filter="url(#eas-drop)">
-      <g>
-      <path d="M18 150H300V190H182L60 168Z" fill="url(#eas-chrome-h)"/>
-      <path d="M70 204H300V230H122Z" fill="url(#eas-red)"/>
-      <path d="M122 240H300V258H154Z" fill="url(#eas-chrome-h)"/></g>
-      <g transform="translate(640 0) scale(-1 1)">
-      <path d="M18 150H300V190H182L60 168Z" fill="url(#eas-chrome-h)"/>
-      <path d="M70 204H300V230H122Z" fill="url(#eas-red)"/>
-      <path d="M122 240H300V258H154Z" fill="url(#eas-chrome-h)"/></g>
-    </g>
-    <path d="M196 128H444L470 154V252L444 278H196L170 252V154Z" fill="#050505" stroke="#2c2c2c" stroke-width="2"/>
-    <g transform="translate(35 0) skewX(-14)" filter="url(#eas-drop)"><use href="#eas-letters"/></g>
-    <path d="M200 296H440M200 330H440" stroke="#c0c0c0" stroke-width="1.6"/>
-    <text x="320" y="319" text-anchor="middle" fill="#c0c0c0" font-family="Montserrat, system-ui, sans-serif" font-weight="600" font-size="22" letter-spacing="7.5">ELITE AUTO SPA</text>
+  <symbol id="eas-logo" viewBox="0 0 384 188">
+    <image href="/assets/images/brand/wing-logo.webp" x="0" y="0" width="384" height="188" />
   </symbol>
-
-  <symbol id="eas-mark" viewBox="0 0 120 120">
-    <circle cx="60" cy="60" r="55" fill="#060606" stroke="url(#eas-chrome)" stroke-width="6"/>
-    <circle cx="60" cy="60" r="46" fill="none" stroke="#d32f2f" stroke-width="2"/>
-    <g transform="translate(60 60) scale(.36) translate(-334 -198)"><g transform="translate(49 0) skewX(-14)"><use href="#eas-letters"/></g></g>
-  </symbol>
-
-  <symbol id="eas-badge" viewBox="0 0 600 600">
-    <circle cx="300" cy="300" r="294" fill="#050505" stroke="#d32f2f" stroke-width="5"/>
-    <circle cx="300" cy="300" r="272" fill="none" stroke="url(#eas-chrome)" stroke-width="26"/>
-    <circle cx="300" cy="300" r="200" fill="none" stroke="#d32f2f" stroke-width="4"/>
-    <circle cx="300" cy="300" r="190" fill="#0b0b0b"/>
-    <text font-family="Montserrat, system-ui, sans-serif" font-weight="700" font-size="34" letter-spacing="9" fill="#bdbdbd" text-anchor="middle">
-      <textPath href="#eas-arc-top" startOffset="50%">ELITE MOBILE DETAIL</textPath>
-    </text>
-    <text font-family="Montserrat, system-ui, sans-serif" font-weight="700" font-size="34" letter-spacing="9" fill="#bdbdbd" text-anchor="middle">
-      <textPath href="#eas-arc-bottom" startOffset="50%">ELITE MOBILE DETAIL</textPath>
-    </text>
-    <path d="M175 252A140 140 0 0 1 425 252" fill="none" stroke="url(#eas-chrome)" stroke-width="9" stroke-linecap="round"/>
-    <g transform="translate(300 292) scale(1.05) translate(-334 -198)" filter="url(#eas-drop)"><g transform="translate(49 0) skewX(-14)"><use href="#eas-letters"/></g></g>
-    <path d="M190 352H410M190 380H410" stroke="#c0c0c0" stroke-width="1.5"/>
-    <text x="300" y="372" text-anchor="middle" fill="#c0c0c0" font-family="Montserrat, system-ui, sans-serif" font-weight="600" font-size="19" letter-spacing="6.5">ELITE AUTO SPA</text>
-    <text x="300" y="440" text-anchor="middle" fill="#e8e8e8" font-family="'Mrs Saint Delafield', cursive" font-size="54">&#8212; Dillon Grady</text>
+  <symbol id="eas-badge" viewBox="0 0 384 384">
+    <image href="/assets/images/brand/badge.webp" x="0" y="0" width="384" height="384" />
   </symbol>
 </svg>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -282,7 +241,7 @@
   <header class="site-header" data-header>
     <div class="container">
       <a class="brand brand--logo" href="/" aria-label="Elite Auto Spa home">
-        <svg class="brand__logo" viewBox="0 0 640 360" role="img" aria-label="Elite Auto Spa"><use href="#eas-logo" width="640" height="360"/></svg>
+        <svg class="brand__logo" viewBox="0 0 384 188" role="img" aria-label="Elite Auto Spa"><use href="#eas-logo" width="384" height="188"/></svg>
         <span class="brand__word" aria-hidden="true">Elite Auto Spa<small>Boerne &middot; San Antonio</small></span>
       </a>
 
@@ -303,7 +262,7 @@
           <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span class="sr-only">Call </span>(830) 431-2088
         </a>
-        <button class="btn btn--primary" type="button" data-open-quote>Get a Quote</button>
+        <a class="btn btn--primary" href="/contact.html" data-open-quote>Get a Quote</a>
         <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
@@ -320,7 +279,7 @@
       <li><a href="/faq.html">FAQ</a></li>
       <li><a href="/contact.html">Contact</a></li>
     </ul>
-    <button class="btn btn--primary btn--block" type="button" data-open-quote>Get a Quote</button>
+    <a class="btn btn--primary btn--block" href="/contact.html" data-open-quote>Get a Quote</a>
   </nav>
 
   <main id="main">
@@ -354,8 +313,9 @@
             </p>
 
             <div class="btn-row reveal" data-delay="3">
-              <button class="btn btn--primary" type="button" data-open-quote>Get a Fast Quote</button>
+              <a class="btn btn--primary" data-open-quote href="/contact.html">Get a Fast Quote</a>
               <a class="btn btn--ghost" href="tel:+18304312088">Call (830) 431-2088</a>
+              <a class="btn btn--ghost" href="/#services">View all services</a>
             </div>
 
             <p class="trust-line reveal" data-delay="3">
@@ -367,7 +327,7 @@
 
           <div class="hero__console reveal" data-delay="2" role="group" aria-label="Studio details">
             <div class="badge-stage" data-tilt>
-              <svg class="badge badge--hero" viewBox="0 0 600 600" role="img" aria-label="Elite Auto Spa — Elite Mobile Detail badge"><use href="#eas-badge" width="600" height="600"/></svg>
+              <svg class="badge badge--hero" viewBox="0 0 384 384" role="img" aria-label="Elite Auto Spa — Elite Mobile Detail badge"><use href="#eas-badge" width="384" height="384"/></svg>
             </div>
             <dl class="telemetry">
               <div><dt>Base</dt><dd>Boerne, TX</dd></div>
@@ -384,8 +344,8 @@
     <!-- ============================ SIGNAL TICKER ======================= -->
     <div class="ticker" id="signal" aria-hidden="true">
       <div class="ticker__track">
-        <span>Paint Protection Film</span><span>Ceramic Coatings</span><span>Window Tint</span><span>Vinyl Wraps</span><span>Mobile Detailing</span><span>Paint Correction</span><span>Restoration</span>
-        <span>Paint Protection Film</span><span>Ceramic Coatings</span><span>Window Tint</span><span>Vinyl Wraps</span><span>Mobile Detailing</span><span>Paint Correction</span><span>Restoration</span>
+        <span>Paint Protection Film</span><span>Ceramic Coatings</span><span>Window Tint</span><span>Vinyl Wraps</span><span>Mobile Detailing</span><span>Paint Correction</span><span>Restoration</span><span>Overspray Removal</span>
+        <span>Paint Protection Film</span><span>Ceramic Coatings</span><span>Window Tint</span><span>Vinyl Wraps</span><span>Mobile Detailing</span><span>Paint Correction</span><span>Restoration</span><span>Overspray Removal</span>
       </div>
     </div>
 
@@ -393,7 +353,7 @@
     <section class="telemetry-strip" aria-label="Elite Auto Spa at a glance">
       <div class="container">
         <ul>
-          <li class="reveal"><strong data-count="7" data-pad="2">07</strong><span>Core services</span></li>
+          <li class="reveal"><strong data-count="8" data-pad="2">08</strong><span>Core services</span></li>
           <li class="reveal" data-delay="1"><strong data-count="2" data-pad="2">02</strong><span>Service areas &mdash; Boerne &amp; San Antonio</span></li>
           <li class="reveal" data-delay="2"><strong data-count="1" data-pad="2">01</strong><span>Restyling showroom</span></li>
         </ul>
@@ -575,9 +535,9 @@
               <h3>Overspray &amp; Undercarriage</h3>
               <p>Overspray removal and detailed undercarriage cleaning.</p>
             </div>
-            <a class="service-card__link" href="/services/mobile-detailing.html#overspray">
+            <a class="service-card__link" href="/services/overspray-removal.html">
               <span class="stretched" aria-hidden="true"></span>
-              Learn more
+              Explore overspray removal
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </article>
@@ -699,6 +659,50 @@
       </div>
     </section>
 
+    <!-- ========================= CLIENT WORDS ============================ -->
+    <section class="section" id="testimonial" aria-labelledby="testimonial-title">
+      <div class="container">
+        <figure class="testimonial reveal">
+          <div>
+            <span class="eyebrow">Client feedback</span>
+            <h2 id="testimonial-title">Built around the finish.</h2>
+          </div>
+          <blockquote>
+            <p>“Outstanding service and an absolutely stunning wrap on my Cybertruck! A heartfelt thank you to Dylan, an exceptional salesperson and a true gentleman. His expertise and professionalism exceeded my expectations. I highly recommend him for all PPF wraps and ceramic coating services. Thank you to the entire Elite Auto Spa team and especially to Dylan for delivering perfection! And No one can beat there price in San Antonio.”</p>
+            <cite>Amin Lakhani <span>— Cybertruck client</span></cite>
+          </blockquote>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =========================== CURRENT OFFERS ======================== -->
+    <section class="section offers" aria-labelledby="offers-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Latest Updates</span>
+          <h2 id="offers-title">Current Elite Auto Spa offers</h2>
+          <p class="lead">Ask us about availability and package details when you request your quote.</p>
+        </div>
+        <div class="grid grid--3">
+          <article class="card offer-card reveal">
+            <span class="offer-card__label">Paint protection</span>
+            <h3>$1,795 FULL Front PPF Package!</h3>
+            <a class="link" href="/services/paint-protection-film.html">Explore paint protection film <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card offer-card reveal" data-delay="1">
+            <span class="offer-card__label">Choose your service</span>
+            <h3>Pick 1 - $695 Special!</h3>
+            <a class="link" href="/contact.html" data-open-quote>Ask about this special <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card offer-card reveal" data-delay="2">
+            <span class="offer-card__label">Detailing</span>
+            <h3>Free Wax with Interior Detail!</h3>
+            <a class="link" href="/services/mobile-detailing.html">Explore mobile detailing <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================ SERVICE AREA ======================== -->
     <section class="section" id="service-area" aria-labelledby="area-title">
       <div class="container">
@@ -769,7 +773,7 @@
           </details>
           <details class="faq-item">
             <summary>How do I request a quote from Elite Auto Spa?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <div class="faq-answer"><p>Use the <button type="button" class="link-inline" data-open-quote style="color:var(--accent);text-decoration:underline;background:none;padding:0">Get a Quote</button> button to open our quick multi-step form, or call <a href="tel:+18304312088">(830) 431-2088</a>. Share your vehicle details and the service you&rsquo;re interested in, and we&rsquo;ll follow up during business hours.</p></div>
+            <div class="faq-answer"><p>Use the <a class="link-inline" data-open-quote style="color:var(--accent);text-decoration:underline;background:none;padding:0" href="/contact.html">Get a Quote</a> button to open our quick multi-step form, or call <a href="tel:+18304312088">(830) 431-2088</a>. Share your vehicle details and the service you&rsquo;re interested in, and we&rsquo;ll follow up during business hours.</p></div>
           </details>
           <details class="faq-item">
             <summary>What is your cancellation policy?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -785,19 +789,19 @@
       <div class="container">
         <div class="promo-banner reveal">
           <div class="promo-banner__brand">
-            <svg class="promo-banner__logo" viewBox="0 0 640 360" role="img" aria-label="Elite Auto Spa"><use href="#eas-logo" width="640" height="360"/></svg>
+            <svg class="promo-banner__logo" viewBox="0 0 384 188" role="img" aria-label="Elite Auto Spa"><use href="#eas-logo" width="384" height="188"/></svg>
             <span class="promo-banner__sig" aria-hidden="true">&mdash; Dillon Grady</span>
           </div>
           <div class="promo-banner__copy">
             <span class="eyebrow">Premium Auto Detailing &amp; Spa</span>
             <h2 id="cta-title">Ready to protect, restore, or transform your vehicle?</h2>
             <div class="btn-row">
-              <button class="btn btn--primary" type="button" data-open-quote>Start Your Quote</button>
+              <a class="btn btn--primary" data-open-quote href="/contact.html">Start Your Quote</a>
               <a class="btn btn--ghost" href="tel:+18304312088">Call (830) 431-2088</a>
             </div>
           </div>
           <div class="promo-banner__media" aria-hidden="true">
-            <img src="/assets/images/hero-showroom.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async" />
+            <img src="/assets/images/brand/promo.webp" alt="" width="1097" height="234" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -809,7 +813,7 @@
       <div class="footer-grid">
         <div class="footer-col footer-brand">
         <a class="brand brand--logo" href="/" aria-label="Elite Auto Spa home">
-          <svg class="brand__logo" viewBox="0 0 640 360" role="img" aria-label="Elite Auto Spa"><use href="#eas-logo" width="640" height="360"/></svg>
+          <svg class="brand__logo" viewBox="0 0 384 188" role="img" aria-label="Elite Auto Spa"><use href="#eas-logo" width="384" height="188"/></svg>
         </a>
           <p>Premium automotive restyling &mdash; paint protection film, ceramic coatings, window tint, wraps, detailing, and restoration.</p>
           <div class="social-row">
@@ -832,6 +836,7 @@
             <li><a href="/services/mobile-detailing.html">Mobile Detailing</a></li>
             <li><a href="/services/paint-correction.html">Paint Correction</a></li>
             <li><a href="/services/vehicle-restoration.html">Vehicle Restoration</a></li>
+            <li><a href="/services/overspray-removal.html">Overspray Removal</a></li>
           </ul>
         </div>
 
@@ -881,7 +886,7 @@
       <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       Call Now
     </a>
-    <button class="btn btn--primary" type="button" data-open-quote>Get a Quote</button>
+    <a class="btn btn--primary" href="/contact.html" data-open-quote>Get a Quote</a>
   </div>
 
   <div class="modal" data-quote-modal role="dialog" aria-modal="true" aria-labelledby="quote-modal-title" aria-hidden="true">

@@ -15,7 +15,7 @@ import { brandSprite, logoWide } from "./brand.mjs";
 export const SITE = {
   name: "Elite Auto Spa",
   legalName: "Elite Mobile Detail LLC",
-  origin: "https://www.eliteautospasa.com",
+  origin: "https://www.eliteautospatx.com",
   phone: "(830) 431-2088",
   phoneHref: "+18304312088",
   email: "contact@eliteautospasa.com",
@@ -27,7 +27,7 @@ export const SITE = {
   lng: -98.7302,
   instagram: "https://www.instagram.com/eliteautospasa/",
   facebook: "https://www.facebook.com/eliteautospasa/",
-  ogImage: "https://www.eliteautospasa.com/assets/images/og-default.png"
+  ogImage: "https://www.eliteautospatx.com/assets/images/og-default.png"
 };
 
 /* ------------------------------------------------------------------ */
@@ -90,6 +90,29 @@ ${preloadImage ? `  <link rel="preload" as="image" href="${preloadImage}" fetchp
   <link rel="stylesheet" href="/assets/css/styles.css" />
   <link rel="stylesheet" href="/assets/css/future.css" />${extraStyles.map((src) => `\n  <link rel="stylesheet" href="${src}" />`).join("")}
 
+  <!-- No-JS safety: .reveal hides content until JS runs, and the mobile drawer
+       cannot open without JS. Without scripts the page must still be readable
+       and navigable. -->
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+      @media (max-width: 979px) {
+        .nav-toggle { display: none !important; }
+        .mobile-nav {
+          position: static;
+          inset: auto;
+          z-index: auto;
+          transform: none;
+          visibility: visible;
+          overflow: visible;
+          transition: none;
+          padding: 0.5rem clamp(1.15rem, 4vw, 2.5rem) 1.25rem;
+          border-bottom: 1px solid var(--border);
+        }
+      }
+    </style>
+  </noscript>
+
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/quote-form.js" defer></script>
   <script src="/assets/js/lazy-media.js" defer></script>
@@ -132,7 +155,7 @@ ${brandSprite}  <a class="skip-link" href="#main">Skip to content</a>
           <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span class="sr-only">Call </span>(830) 431-2088
         </a>
-        <button class="btn btn--primary" type="button" data-open-quote>Get a Quote</button>
+        <a class="btn btn--primary" href="/contact.html" data-open-quote>Get a Quote</a>
         <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
@@ -149,7 +172,7 @@ ${brandSprite}  <a class="skip-link" href="#main">Skip to content</a>
       <li><a href="/faq.html">FAQ</a></li>
       <li><a href="/contact.html">Contact</a></li>
     </ul>
-    <button class="btn btn--primary btn--block" type="button" data-open-quote>Get a Quote</button>
+    <a class="btn btn--primary btn--block" href="/contact.html" data-open-quote>Get a Quote</a>
   </nav>
 `;
 
@@ -198,6 +221,7 @@ export const footer = `  <footer class="site-footer">
             <li><a href="/services/mobile-detailing.html">Mobile Detailing</a></li>
             <li><a href="/services/paint-correction.html">Paint Correction</a></li>
             <li><a href="/services/vehicle-restoration.html">Vehicle Restoration</a></li>
+            <li><a href="/services/overspray-removal.html">Overspray Removal</a></li>
           </ul>
         </div>
 
@@ -247,7 +271,7 @@ export const footer = `  <footer class="site-footer">
       <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       Call Now
     </a>
-    <button class="btn btn--primary" type="button" data-open-quote>Get a Quote</button>
+    <a class="btn btn--primary" href="/contact.html" data-open-quote>Get a Quote</a>
   </div>
 
 ${modal()}

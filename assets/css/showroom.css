@@ -1,0 +1,37 @@
+/* The vehicle fills the frame. Copy and controls stay available over the poster. */
+.hero { isolation:isolate; min-height:clamp(39rem,85svh,58rem); }
+.hero .hero__inner { justify-content:center; padding:5rem 0; }
+.hero .trust-line { margin-top:0; padding-top:1.75rem; color:#e0e1e3; }
+.hero .lead { color:#e9eaec; text-shadow:0 1px 5px #101014; }
+.hero__media::after { background:linear-gradient(180deg,#05070985,#06090c70 55%,#06080bd9); }
+.hero__media .film-poster,.hero__media video { object-position:47% 55%; }
+[data-showroom-film] { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; }
+[data-showroom-film].is-playing { opacity:1; }
+.film-credit { position:absolute; right:1.2rem; bottom:1rem; z-index:2; display:flex; align-items:center; gap:.75rem; color:white; }
+.film-credit small { background:#0a0a0abb; padding:.15rem .4rem; font-size:.68rem; }
+.film-toggle { min-height:44px; padding:.55rem .9rem; border:1px solid #797e83; border-radius:4px; background:#121417ed; color:white; font:inherit; font-size:.8rem; cursor:pointer; }
+.film-toggle[hidden],.mobile-cta-bar[hidden] { display:none; }
+.showroom-window { position:relative; aspect-ratio:16/10; }
+.showroom-window .film-poster { width:100%; height:100%; object-fit:cover; }
+.section-actions,.split .btn--ghost { margin-top:1.5rem; }
+.proof-pair { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
+.proof-pair img { width:100%; }
+.comparing .proof-pair { grid-template-columns:1fr; gap:0; }
+.comparing figure { grid-area:1/1; position:relative; }
+.comparing figure:first-child { z-index:1; clip-path:inset(0 calc(100% - var(--split)) 0 0); }
+.comparing figcaption { position:absolute; bottom:0; background:#0a0a0a; padding:.3rem .8rem; }
+.comparing figure:last-child figcaption { right:0; }
+.proof-controls:not([hidden]) { display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; }
+.proof-controls button { background:#292b2e; color:white; padding:.65rem 1rem; min-height:44px; }
+.shop-review { padding-block:3rem; }
+.shop-promo button,.shop-promo img { display:block; padding:0; width:100%; height:auto; }
+.shop-promo button { border:1px solid #393939; background:#0a0a0a; cursor:pointer; }
+@media (max-width:760px) {
+  .hero { min-height:clamp(35rem,83svh,46rem); }
+  .hero .hero__inner { justify-content:flex-end; padding:0 0 5.75rem; }
+  .hero__media .film-poster,.hero__media video { height:62%; object-position:47% 55%; }
+  .hero__media::after { background:linear-gradient(180deg,transparent 18%,#0a0a0a28 31%,#0a0a0ab8 47%,#0a0a0a 62%); }
+  .hero .btn-row { gap:.5rem; margin-top:1.25rem; }
+  .hero .trust-line { padding-top:1rem; }
+  .film-credit { right:.85rem; bottom:.8rem; }
+}
