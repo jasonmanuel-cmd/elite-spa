@@ -36,3 +36,8 @@ Journeys were derived from the November 30, 2026 developer brief and the supplie
 ## Coverage
 
 This project has no coverage script or coverage tool configured. The relevant unit, integration, and browser suites above were run in full. The untested operational step is receiving an actual GHL webhook: this remains intentionally disabled in production until a webhook URL is supplied.
+
+## Follow-up: service-area stat labels
+
+- RED: `node --test tests/brief.test.mjs` failed because “San Antonio” and “Mobile” used the large numeric-counter typography.
+- GREEN: converted these to compact, non-wrapping display values. `node --test tests/brief.test.mjs` passed 6 tests and `pnpm test:browser` verified neither label wraps or overflows at a 620px viewport.

@@ -67,6 +67,20 @@ const server = http.createServer((req, res) => {
   await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
   const axeViolations = await page.evaluate(async () => (await axe.run(document, { rules: { 'color-contrast': { enabled: false } } })).violations.map(v => ({ id: v.id, targets: v.nodes.slice(0, 3).map(n => n.target) })));
   assert.deepEqual(axeViolations, [], 'Homepage accessibility violations: ' + JSON.stringify(axeViolations));
+  await page.setViewportSize({ width: 620, height: 900 });
+  await page.locator('#service-area').scrollIntoViewIfNeeded();
+  const serviceAreaLabels = await page.locator('#service-area .stat__value').evaluateAll(nodes => nodes.map(node => ({
+    text: node.textContent.trim(),
+    clientWidth: node.clientWidth,
+    scrollWidth: node.scrollWidth,
+    height: node.getBoundingClientRect().height,
+    lineHeight: parseFloat(getComputedStyle(node).lineHeight)
+  })));
+  assert.deepEqual(serviceAreaLabels.map(label => label.text), ['San Antonio', 'Mobile']);
+  for (const label of serviceAreaLabels) {
+    assert.ok(label.scrollWidth <= label.clientWidth, 'service-area label overflows: ' + JSON.stringify(label));
+    assert.ok(label.height <= label.lineHeight * 1.2, 'service-area label wraps: ' + JSON.stringify(label));
+  }
   for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 812, height: 375 }, { width: 1440, height: 1000 }, { width: 2560, height: 1440 }]) {
     await page.setViewportSize(viewport);
     const dimensions = await page.evaluate(() => ({ viewport: innerWidth, page: document.documentElement.scrollWidth }));
