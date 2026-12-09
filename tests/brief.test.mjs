@@ -95,6 +95,7 @@ test("supplied media has visible context and real static fallbacks", () => {
     assert.ok(video, selector);
     assert.equal(video.querySelector("source")?.getAttribute("src"), src);
     assert.equal(video.controls, true, `${selector} needs a manual play control`);
+    assert.equal(video.hasAttribute("data-autoplay-video"), true);
     assert.equal(video.getAttribute("aria-hidden"), null);
     assert.equal(video.getAttribute("poster"), poster);
     assert.ok(existsSync(new URL(`.${src}`, root)), src);

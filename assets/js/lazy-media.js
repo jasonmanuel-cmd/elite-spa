@@ -1,8 +1,8 @@
 /* ==========================================================================
    Elite Auto Spa — lazy-media.js
    Defers non-critical <video> hydration until the element is near the
-   viewport, using IntersectionObserver. Respects prefers-reduced-motion
-   and never autoplays large video on small screens by default.
+   viewport, using IntersectionObserver. Videos marked data-autoplay-video
+   may autoplay even with reduced motion; other videos respect that setting.
    --------------------------------------------------------------------------
    Usage:
      <video data-lazy-video poster="/assets/images/hero-poster.webp"
@@ -81,8 +81,7 @@
   if (!lazyVideos.length) return;
 
   function hydrateVideo(video) {
-    // Reduced motion disables autoplay. Native controls remain available.
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion && !video.hasAttribute("data-autoplay-video")) return;
 
     // On small screens, only hydrate when explicitly allowed.
     if (isSmallScreen && video.getAttribute("data-allow-mobile") !== "true") {

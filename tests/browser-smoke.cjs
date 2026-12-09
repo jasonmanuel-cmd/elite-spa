@@ -118,9 +118,8 @@ const server = http.createServer((req, res) => {
   for (const selector of ['#hero-film', '#aircraft video', '#why video']) {
     const video = reducedPage.locator(selector);
     assert.equal(await video.evaluate(el => el.controls && !!el.querySelector('source[src]')), true, `${selector} must allow manual playback`);
-    await video.evaluate(el => el.play());
+    await video.scrollIntoViewIfNeeded();
     await reducedPage.waitForFunction(sel => document.querySelector(sel).currentTime > 0, selector);
-    await video.evaluate(el => el.pause());
   }
   await reducedVideos.close();
   await page.emulateMedia({ forcedColors: 'active' });
