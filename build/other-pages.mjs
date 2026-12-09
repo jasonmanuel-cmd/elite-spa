@@ -539,10 +539,12 @@ const escapeHtml = (value) => String(value)
 
 function legalPage({ out, title, description, canonical, sourceFile }) {
   const legalText = readFileSync(new URL(`../legal/${sourceFile}`, import.meta.url), "utf8");
+  const heading = title.split(" | ")[0];
   const main = `
   <main id="main">
     <section class="section section--top">
       <div class="container narrow">
+        <h1 class="legal-heading">${heading}</h1>
         <div class="legal-document">${escapeHtml(legalText)}</div>
       </div>
     </section>

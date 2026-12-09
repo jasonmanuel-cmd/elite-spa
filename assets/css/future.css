@@ -498,6 +498,34 @@ h3 { letter-spacing: -0.005em; }
   gap: 1.25rem;
   justify-items: center;
 }
+.hero-reel {
+  position: relative;
+  width: min(68vw, 270px);
+  margin: 0;
+  padding: 7px;
+  background: #080808;
+  border: 1px solid var(--hud-line);
+  box-shadow: 0 24px 60px #000b, 0 0 32px #d32f2f26;
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+.hero-reel video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 496 / 850;
+  object-fit: cover;
+  background: #111;
+}
+.hero-reel figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.7rem 0.4rem 0.25rem;
+  color: var(--snow);
+  font: 700 0.62rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero-reel figcaption span { color: var(--silver); font-weight: 400; }
 .badge-stage {
   width: min(78vw, 360px);
   perspective: 900px;
@@ -580,8 +608,57 @@ h3 { letter-spacing: -0.005em; }
 }
 @media (max-width: 959px) {
   .badge-stage { width: min(62vw, 260px); }
+  .hero-reel { width: min(70vw, 235px); }
   .hero--future { min-height: auto; }
   .scroll-cue { display: none; }
+}
+
+/* Shop footage remains legible in its original portrait framing. */
+.air-feature {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(80% 90% at 75% 45%, #3a1212 0%, #151010 45%, #090909 100%);
+  border-block: 1px solid var(--hud-line);
+}
+.air-feature__layout {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.air-feature__copy { max-width: 610px; }
+.air-feature__copy h2 {
+  margin: 0.7rem 0 1rem;
+  max-width: 12ch;
+  font-size: clamp(2.4rem, 6vw, 5.3rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.air-feature__copy .lead { max-width: 48ch; margin-bottom: 1.6rem; }
+.air-feature__media {
+  position: relative;
+  width: min(100%, 350px);
+  margin: 0 auto;
+  padding: 8px;
+  background: #080808;
+  border: 1px solid var(--hud-line);
+  box-shadow: 0 30px 70px #000a;
+}
+.air-feature__media video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 496 / 838;
+  object-fit: cover;
+  background: #171717;
+}
+.air-feature__media figcaption {
+  padding: 0.75rem 0.35rem 0.3rem;
+  color: var(--silver);
+  font: 0.68rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@media (min-width: 800px) {
+  .air-feature__layout { grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr); }
 }
 
 /* ------------------------------------------------------------------ */
@@ -993,6 +1070,43 @@ h3 { letter-spacing: -0.005em; }
   margin: 0;
   font-size: clamp(1.35rem, 2vw, 1.75rem);
 }
+.shop-flyer {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  max-width: 750px;
+  margin: clamp(2rem, 5vw, 4rem) auto 0;
+  padding: 1rem;
+  background: #111;
+  border: 1px solid var(--hud-line);
+}
+.shop-flyer img { display: block; width: min(33%, 205px); height: auto; }
+.shop-flyer figcaption { display: grid; gap: 0.6rem; color: var(--silver); }
+.shop-flyer figcaption strong {
+  color: var(--snow);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3vw, 2rem);
+}
+@media (max-width: 540px) {
+  .shop-flyer { flex-direction: column; text-align: center; }
+  .shop-flyer img { width: min(100%, 270px); }
+}
+
+.split__media--workshop::before {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  background: url('/assets/video/workshop-poster.webp') center / cover;
+  filter: blur(20px) brightness(0.4);
+}
+.split__media--workshop video {
+  position: relative;
+  height: clamp(320px, 38vw, 500px);
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.split__media--workshop .image-disclaimer { position: relative; }
+.legal-heading { margin-bottom: 1.5rem; }
 @media (min-width: 900px) {
   .promo-banner {
     grid-template-columns: 300px minmax(0, 1fr);
@@ -1065,8 +1179,9 @@ h3 { letter-spacing: -0.005em; }
 /* Reveal polish: slide + de-blur                                      */
 /* ------------------------------------------------------------------ */
 .reveal {
-  filter: blur(6px);
-  transition-property: opacity, transform, filter;
+  opacity: 1;
+  filter: none;
+  transition-property: transform;
 }
 .reveal.is-visible {
   filter: none;

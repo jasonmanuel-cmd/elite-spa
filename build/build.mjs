@@ -9,7 +9,7 @@
 
    Run:  node build/build.mjs
    ========================================================================== */
-import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync, copyFileSync, cpSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -112,13 +112,10 @@ console.log("  ✓ index.html (header/footer synced)");
 /* ------------------------------------------------------------------ */
 /* sitemap.xml                                                         */
 /* ------------------------------------------------------------------ */
-const today = new Date().toISOString().slice(0, 10);
 const urls = [
-  { loc: "/", priority: "1.0", freq: "weekly" },
+  { loc: "/" },
   ...pages.filter((p) => !p.noindex).map((p) => ({
-    loc: p.canonical,
-    priority: p.out.startsWith("services/") ? "0.9" : "0.7",
-    freq: "monthly"
+    loc: p.canonical
   }))
 ];
 
@@ -130,9 +127,6 @@ const sitemap =
       (u) =>
         `  <url>\n` +
         `    <loc>${SITE.origin}${u.loc}</loc>\n` +
-        `    <lastmod>${today}</lastmod>\n` +
-        `    <changefreq>${u.freq}</changefreq>\n` +
-        `    <priority>${u.priority}</priority>\n` +
         `  </url>`
     )
     .join("\n") +
@@ -142,3 +136,20 @@ writeFileSync(join(ROOT, "sitemap.xml"), sitemap, "utf8");
 console.log("  ✓ sitemap.xml");
 
 console.log(`\nBuilt ${count} pages + sitemap.xml`);
+
+/* Publish only customer routes and static assets. Recreate the output on every
+   build so withdrawn media cannot remain accessible from a previous build. */
+const DIST = join(ROOT, "dist");
+if (dirname(DIST) !== ROOT) throw new Error("Unexpected public output path");
+rmSync(DIST, { recursive: true, force: true });
+mkdirSync(DIST, { recursive: true });
+for (const page of pages.filter((p) => p !== componentsPageObj)) {
+  const target = join(DIST, page.out);
+  mkdirSync(dirname(target), { recursive: true });
+  copyFileSync(join(ROOT, page.out), target);
+}
+for (const name of ["index.html", "sitemap.xml", "robots.txt", "site.webmanifest", "llms.txt"]) {
+  copyFileSync(join(ROOT, name), join(DIST, name));
+}
+cpSync(join(ROOT, "assets"), join(DIST, "assets"), { recursive: true });
+console.log("Published customer pages and assets to dist/");
