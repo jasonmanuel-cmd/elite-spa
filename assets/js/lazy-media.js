@@ -81,7 +81,7 @@
   if (!lazyVideos.length) return;
 
   function hydrateVideo(video) {
-    // If the user prefers reduced motion, keep the poster image only.
+    // Reduced motion disables autoplay. Native controls remain available.
     if (prefersReducedMotion) return;
 
     // On small screens, only hydrate when explicitly allowed.
@@ -97,7 +97,7 @@
     });
 
     video.dataset.hydrated = "true";
-    video.load();
+    if (sources.length) video.load();
 
     var playPromise = video.play();
     if (playPromise && typeof playPromise.catch === "function") {

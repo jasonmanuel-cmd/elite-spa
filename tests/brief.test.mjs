@@ -93,7 +93,9 @@ test("supplied media has visible context and real static fallbacks", () => {
   for (const [selector, src, poster] of media) {
     const video = document.querySelector(selector);
     assert.ok(video, selector);
-    assert.equal(video.querySelector("source")?.getAttribute("data-src"), src);
+    assert.equal(video.querySelector("source")?.getAttribute("src"), src);
+    assert.equal(video.controls, true, `${selector} needs a manual play control`);
+    assert.equal(video.getAttribute("aria-hidden"), null);
     assert.equal(video.getAttribute("poster"), poster);
     assert.ok(existsSync(new URL(`.${src}`, root)), src);
     assert.ok(existsSync(new URL(`.${poster}`, root)), poster);
