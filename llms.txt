@@ -27,4 +27,5 @@
 - [San Antonio Service Area](https://www.eliteautospatx.com/locations/san-antonio-tx.html): Shop location and metro service details.
 - [Boerne Service Area](https://www.eliteautospatx.com/locations/boerne-tx.html): Boerne service details; the physical shop is in San Antonio.
 - [FAQ](https://www.eliteautospatx.com/faq.html): Common service, booking, and location questions.
+- [Gallery](https://www.eliteautospatx.com/gallery.html): Supplied automotive, detailing, and hangar footage plus clearly labeled illustrative service images.
 - [Contact](https://www.eliteautospatx.com/contact.html): Quote request, phone, email, and map.
