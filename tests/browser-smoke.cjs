@@ -111,6 +111,17 @@ const server = http.createServer((req, res) => {
   await page.waitForFunction(() => !document.querySelector('[data-experience-film]').classList.contains('is-motion-enabled'));
   assert.equal(await page.locator('[data-experience-film]').evaluate(el => el.classList.contains('is-motion-enabled')), false);
   assert.equal(await page.locator('.experience-film__stage').evaluate(el => getComputedStyle(el).position), 'relative');
+  const reducedVideos = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
+  await reducedVideos.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+  const reducedPage = await reducedVideos.newPage();
+  await reducedPage.goto(base);
+  for (const selector of ['#hero-film', '#aircraft video', '#why video']) {
+    const video = reducedPage.locator(selector);
+    assert.equal(await video.evaluate(el => el.controls && !!el.querySelector('source[src]')), true, `${selector} must allow manual playback`);
+    await video.scrollIntoViewIfNeeded();
+    await reducedPage.waitForFunction(sel => document.querySelector(sel).currentTime > 0, selector);
+  }
+  await reducedVideos.close();
   await page.emulateMedia({ forcedColors: 'active' });
   await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' });
   await page.locator('header [data-open-quote]').click();

@@ -86,8 +86,23 @@ This rewrites the `services/`, `locations/`, and top-level content pages plus
 `sitemap.xml`. The shared header, footer, and quote modal live in
 `build/partials.mjs` — change them once and rebuild to update every page.
 
+The build also recreates `dist/` from customer pages and `assets/`. Vercel serves
+that directory; internal previews, build scripts, tests, and audit files are not
+part of the static output. The `/api/quote` Vercel Function remains in `api/`.
+
 > `pnpm build` also rewrites the header and footer of `index.html` from
 > `build/partials.mjs`; its `<head>` and `<main>` stay hand-authored.
+
+### Supplied homepage media
+
+- `assets/video/hero.mp4` is the shop-work reel in the homepage hero.
+- `assets/video/airplane.mp4` appears immediately below the hero with the
+  aircraft headline. `assets/video/workshop.mp4` appears in the shop section.
+- All three are silent, lazy-loaded portrait clips with static posters for slow
+  connections, no JavaScript, and reduced-motion visitors.
+- `assets/images/shop-promo.jpg` is the supplied flyer. Its printed offer,
+  showroom-size and payment-plan claims need current owner confirmation before
+  the image is used in a public release.
 
 ---
 

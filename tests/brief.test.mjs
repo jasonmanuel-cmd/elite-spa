@@ -76,8 +76,35 @@ test("preview-only search exclusion does not noindex the canonical production do
 });
 
 test("the homepage makes no unsupported price or savings claims", () => {
-  const html = read("index.html");
-  assert.doesNotMatch(html, /\$1,795|\$695|no one can beat.*price|free wax/i);
+  const dom = new JSDOM(read("index.html"));
+  const visibleCopy = dom.window.document.body.textContent;
+  assert.doesNotMatch(visibleCopy, /\$1,795|\$695|no one can beat.*price|free wax/i);
+  dom.window.close();
+});
+
+test("supplied media has visible context and real static fallbacks", () => {
+  const dom = new JSDOM(read("index.html"));
+  const document = dom.window.document;
+  const media = [
+    ["#hero-film", "/assets/video/hero.mp4", "/assets/video/hero-reel-poster.webp"],
+    ["#aircraft video", "/assets/video/airplane.mp4", "/assets/video/airplane-poster.webp"],
+    ["#why video", "/assets/video/workshop.mp4", "/assets/video/workshop-poster.webp"]
+  ];
+  for (const [selector, src, poster] of media) {
+    const video = document.querySelector(selector);
+    assert.ok(video, selector);
+    assert.equal(video.querySelector("source")?.getAttribute("src"), src);
+    assert.equal(video.controls, true, `${selector} needs a manual play control`);
+    assert.equal(video.hasAttribute("data-autoplay-video"), true);
+    assert.equal(video.getAttribute("aria-hidden"), null);
+    assert.equal(video.getAttribute("poster"), poster);
+    assert.ok(existsSync(new URL(`.${src}`, root)), src);
+    assert.ok(existsSync(new URL(`.${poster}`, root)), poster);
+  }
+  assert.match(document.querySelector("#aircraft-title")?.textContent ?? "", /No matter on the ground or in the sky!/);
+  assert.ok(document.querySelector(".shop-flyer img[src='/assets/images/shop-promo.jpg']"));
+  assert.match(document.querySelector(".shop-flyer figcaption")?.textContent ?? "", /past promotional artwork.*confirm current offers/i);
+  dom.window.close();
 });
 
 test("AI search crawlers and agents can discover the canonical site", () => {

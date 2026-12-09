@@ -297,13 +297,7 @@
     <!-- ============================== HERO ============================== -->
     <section class="hero hero--future" aria-labelledby="hero-title">
       <div class="hero__media">
-        <!-- Poster is the LCP asset; the video loads lazily on top of it (see lazy-media.js). -->
-        <video class="hero__video" data-lazy-video data-allow-mobile="true"
-               poster="/assets/video/hero-poster.webp" muted loop playsinline preload="none"
-               aria-hidden="true" tabindex="-1" width="1280" height="720">
-          <source data-src="/assets/video/hero.webm" type="video/webm" />
-          <source data-src="/assets/video/hero.mp4" type="video/mp4" />
-        </video>
+        <img src="/assets/video/hero-poster.webp" alt="" width="1280" height="720" fetchpriority="high" />
         <span class="light-sweep" aria-hidden="true"></span>
       </div>
       <div class="hero__grid" aria-hidden="true"></div>
@@ -337,9 +331,13 @@
           </div>
 
           <div class="hero__console reveal" data-delay="2" role="group" aria-label="Studio details">
-            <div class="badge-stage" data-tilt>
-              <svg class="badge badge--hero" viewBox="0 0 384 384" role="img" aria-label="Elite Auto Spa — Elite Mobile Detail badge"><use href="#eas-badge" width="384" height="384"/></svg>
-            </div>
+            <figure class="hero-reel">
+              <video id="hero-film" data-lazy-video data-autoplay-video data-allow-mobile="true" poster="/assets/video/hero-reel-poster.webp"
+                     autoplay controls muted loop playsinline preload="none" aria-label="Play shop footage" width="496" height="850">
+                <source src="/assets/video/hero.mp4" type="video/mp4" />
+              </video>
+              <figcaption>From the shop <span>01 / Automotive work</span></figcaption>
+            </figure>
             <dl class="telemetry">
               <div><dt>Base</dt><dd>San Antonio, TX</dd></div>
               <div><dt>Coordinates</dt><dd>29.593958&deg; N<br />98.583399&deg; W</dd></div>
@@ -350,6 +348,27 @@
         </div>
       </div>
       <a class="scroll-cue" href="#signal"><span>Scroll</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <section class="section air-feature" id="aircraft" aria-labelledby="aircraft-title">
+      <div class="container air-feature__layout">
+        <div class="air-feature__copy reveal">
+          <span class="eyebrow">Beyond the road</span>
+          <h2 id="aircraft-title">No matter on the ground or in the sky!</h2>
+          <p class="lead">Take a look inside the hangar. Tell us about your specialty project and we&rsquo;ll discuss the work with you.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/contact.html">Ask about a project</a>
+            <a class="btn btn--ghost" href="tel:+18304312088">Call the shop</a>
+          </div>
+        </div>
+        <figure class="air-feature__media reveal" data-delay="1">
+          <video data-lazy-video data-autoplay-video data-allow-mobile="true" poster="/assets/video/airplane-poster.webp"
+                 controls muted loop playsinline preload="none" aria-label="Play aircraft footage" width="496" height="838">
+            <source src="/assets/video/airplane.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Aircraft footage from the hangar</figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- ============================ SIGNAL TICKER ======================= -->
@@ -640,14 +659,13 @@
     <section class="section" id="why" aria-labelledby="why-title">
       <div class="container">
         <div class="split split--media-first">
-          <div class="split__media reveal">
-            <video data-lazy-video data-allow-mobile="true" poster="/assets/video/showroom-poster.webp"
-                 muted loop playsinline preload="none" width="1280" height="720"
-                  aria-label="Illustrative automotive studio setting with a car under studio lighting">
-            <source data-src="/assets/video/showroom.webm" type="video/webm" />
-            <source data-src="/assets/video/showroom.mp4" type="video/mp4" />
+          <div class="split__media split__media--workshop reveal">
+            <video data-lazy-video data-autoplay-video data-allow-mobile="true" poster="/assets/video/workshop-poster.webp"
+                 controls muted loop playsinline preload="none" width="492" height="842"
+                 aria-label="Play workshop footage">
+              <source src="/assets/video/workshop.mp4" type="video/mp4" />
           </video>
-          <p class="image-disclaimer">Illustrative image — not a photograph of the Elite Auto Spa shop.</p>
+          <p class="image-disclaimer">Workshop footage supplied for this site.</p>
           </div>
           <div class="reveal" data-delay="1">
             <span class="eyebrow">Why Elite Auto Spa</span>
@@ -696,6 +714,13 @@
             <a class="link" href="/services/mobile-detailing.html">Explore mobile detailing <span aria-hidden="true">→</span></a>
           </article>
         </div>
+        <figure class="shop-flyer reveal">
+          <img src="/assets/images/shop-promo.jpg" alt="Elite Auto Spa flyer showing a silver sports car outside the shop and a free wax offer with interior detailing" width="740" height="1046" loading="lazy" decoding="async" />
+          <figcaption>
+            <strong>Shop flyer</strong>
+            <span>Past promotional artwork. Confirm current offers, showroom details, and payment-plan terms with the team.</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 

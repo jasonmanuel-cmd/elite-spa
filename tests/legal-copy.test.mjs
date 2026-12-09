@@ -20,6 +20,8 @@ for (const [page, source] of [
     assert.ok(legalDocument, "the supplied text needs a dedicated legal-document container");
     assert.equal(legalDocument.textContent, expected);
     assert.equal(document.querySelectorAll("main .legal-document").length, 1);
+    assert.equal(document.querySelectorAll("main h1").length, 1);
+    assert.equal(document.querySelector("main h1").textContent, expected.split("\n").find(Boolean));
     dom.window.close();
   });
 }
