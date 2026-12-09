@@ -216,6 +216,11 @@ const galleryItems = [
   ["/assets/images/projects/restoration.webp", "Illustrative classic car in a workshop", "Restoration"],
   ["/assets/images/showroom-interior.webp", "Illustrative automotive studio interior", "Shop setting"]
 ];
+const galleryFootage = [
+  ["hero", "Automotive work", "A close look at work in progress inside the workshop.", 496, 850],
+  ["airplane", "Aircraft work", "Work around an aircraft inside a hangar.", 496, 838],
+  ["workshop", "Detailing work", "A short view of hands-on detailing.", 492, 842]
+];
 
 function galleryPage() {
   const trail = [
@@ -233,15 +238,38 @@ function galleryPage() {
           </figure>`
     )
     .join("");
+  const footage = galleryFootage
+    .map(([file, title, description, width, height]) => `
+          <figure class="gallery-footage__item">
+            <video data-lazy-video data-autoplay-video data-allow-mobile="true"
+                   poster="/assets/video/${file === "hero" ? "hero-reel" : file}-poster.webp"
+                   controls muted loop playsinline preload="none" width="${width}" height="${height}"
+                   aria-label="Play ${title.toLowerCase()} footage">
+              <source src="/assets/video/${file}.mp4" type="video/mp4" />
+            </video>
+            <figcaption><strong>${title}</strong><span>${description}</span></figcaption>
+          </figure>`)
+    .join("");
 
   const main = `
 ${breadcrumb(trail)}
   <main id="main">
+    <section class="section section--top" aria-labelledby="footage-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Supplied footage</span>
+          <h1 id="footage-title">A closer look at the work</h1>
+          <p class="lead">These clips show automotive work, detailing, and an aircraft project. Ask us about the work you have in mind and we&rsquo;ll discuss the right service.</p>
+        </div>
+        <div class="gallery-footage">${footage}
+        </div>
+      </div>
+    </section>
     <section class="section section--top" aria-labelledby="gallery-title">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Service imagery</span>
-          <h1 id="gallery-title">Service gallery</h1>
+          <h2 id="gallery-title">Illustrative service gallery</h2>
           <p class="lead">Illustrative service imagery. These are not customer vehicles or documented Elite Auto Spa projects; approved project photos will replace them when available.</p>
         </div>
         <div class="gallery-grid">${cards}
@@ -265,9 +293,9 @@ ${ctaBand("Need help choosing a service? Let's talk.")}
 
   return {
     out: "gallery.html",
-    title: "Service Gallery | Elite Auto Spa — San Antonio & Boerne, TX",
+    title: "Shop Videos & Service Imagery | Elite Auto Spa — San Antonio, TX",
     description:
-      "Browse a selection of paint protection film, ceramic coating, window tint, wrap, detailing, and restoration work from Elite Auto Spa in San Antonio, TX.",
+      "Watch automotive, detailing, and aircraft footage supplied for Elite Auto Spa, then explore clearly labeled illustrative service imagery.",
     canonical: "/gallery.html",
     extraScripts: ["/assets/js/gallery-lightbox.js"],
     jsonld: [breadcrumbLd(trail)],

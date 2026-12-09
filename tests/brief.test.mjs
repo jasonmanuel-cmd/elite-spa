@@ -166,11 +166,20 @@ test("visitor-facing copy avoids generic luxury and AI-style phrasing", () => {
 
 test("illustrative imagery is not presented as completed Elite Auto Spa work", () => {
   const gallery = new JSDOM(read("gallery.html"));
-  const galleryText = gallery.window.document.body.textContent;
+  const galleryDocument = gallery.window.document;
+  const galleryText = galleryDocument.body.textContent;
 
   assert.match(galleryText, /Illustrative service imagery/i);
   assert.match(galleryText, /not customer vehicles or documented Elite Auto Spa projects/i);
   assert.doesNotMatch(galleryText, /\bOur Work\b|Project gallery|from our shop/i);
+  assert.doesNotMatch(galleryDocument.querySelector('meta[name="description"]')?.content ?? "", /work from Elite Auto Spa/i);
+  assert.equal(galleryDocument.querySelectorAll("h1").length, 1);
+  assert.equal(galleryDocument.querySelectorAll(".gallery-footage video").length, 3);
+  for (const video of galleryDocument.querySelectorAll(".gallery-footage video")) {
+    assert.equal(video.controls, true);
+    assert.equal(video.hasAttribute("muted"), true);
+    assert.ok(video.querySelector("source[src]"));
+  }
   gallery.window.close();
 
   for (const path of pages.filter((page) => page.startsWith("services/")).concat([
