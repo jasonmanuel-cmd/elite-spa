@@ -1,7 +1,8 @@
 # Elite Auto Spa SEO, AEO, and GEO audit
 
-**Date:** December 9, 2026 (America/Los_Angeles)  
-**Primary site:** https://www.eliteautospatx.com/  
+**Date:** December 9, 2026 (America/Los_Angeles)
+
+**Primary site:** https://www.eliteautospatx.com/
 **Scope:** All 17 URLs in the live XML sitemap, the additional thank-you page in the local release crawl, the old `eliteautospasa.com` home/contact/PPF pages, and current public search results. The automated mobile crawl used a local release build; it is not field performance data.
 
 ## Executive summary
@@ -18,7 +19,7 @@ The new site has sound basic crawl signals: public pages return 200, use unique 
 
 ### P1 — Confirm indexing and search performance in owner tools
 
-**Evidence:** The new site is crawlable and declares `index, follow`, but this audit did not have Google Search Console, Bing Webmaster Tools, or analytics access. A public `site:` query is not a reliable index count. No claim is made that the new domain is or is not indexed. The prior Wix domain appears in current public search results.
+**Evidence:** The new site is crawlable and declares `index, follow`. The signed-in Search Console account did not yet list either Elite domain as a verified property. Bing Webmaster Tools and analytics were not inspected. A public `site:` query is not a reliable index count. No claim is made that the new domain is or is not indexed. The prior Wix domain appears in current public search results.
 
 **Action:** Verify the domain property, inspect Page Indexing and URL Inspection for the homepage and primary service pages, submit `https://www.eliteautospatx.com/sitemap.xml`, then establish impressions, clicks, queries, pages, and Core Web Vitals baselines. Check Bing Webmaster Tools separately. Record weekly results during the migration.
 
@@ -59,7 +60,7 @@ For Google AI Overviews and AI Mode, Google's current guidance says normal searc
 
 ## Limits and sources
 
-No Search Console, Google Business Profile owner view, analytics, backlink index, verified AI answer sample, or field Core Web Vitals data was available. The old domain's full sitemap returned 403 during inspection, so the redirect inventory above is illustrative, not complete.
+No verified Elite Search Console property, Google Business Profile owner view, analytics, backlink index, verified AI answer sample, or field Core Web Vitals data was available. The old domain's full sitemap returned 403 during inspection, so the redirect inventory above is illustrative, not complete. The signed-in Wix dashboard returned HTTP 400, preventing a redirect inventory or edit there.
 
 - [Google: site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
 - [Google: optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
